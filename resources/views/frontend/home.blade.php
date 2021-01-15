@@ -1,7 +1,7 @@
 @extends('frontend.layout.blank')
 
 @section('page_title')
-Home
+Home5
 @endsection
 
 
