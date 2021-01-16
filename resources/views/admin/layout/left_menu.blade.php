@@ -51,38 +51,18 @@
 
                 <div class="sb-sidenav-menu-heading">Menu List</div>
 
-                {{-- <a class="nav-link {{ mainMenuActive('admin/group-master') }}"
-                href="{{route('admin.group-master.index')}}">
-                <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                Group Manager
-                </a>
-                <a class="nav-link {{ mainMenuActive('admin/topic-master') }}"
-                    href="{{route('admin.topic-master.index')}}">
+                <a class="nav-link {{ mainMenuActive('admin/skill') }}" href="{{route('admin.skill.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Topic Manager
+                    Skill Manager
                 </a>
-                <a class="nav-link {{ mainMenuActive('admin/activity-master') }}"
-                    href="{{route('admin.activity-master.index')}}">
+                <a class="nav-link {{ mainMenuActive('admin/keyword') }}" href="{{route('admin.keyword.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    Activity Manager
+                    keyword Manager
                 </a>
-                <a class="nav-link {{ mainMenuActive('admin/moderator-maste') }}"
-                    href="{{route('admin.moderator-master.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
-                    Moderator Manager
+                <a class="nav-link {{ mainMenuActive('admin/faq') }}" href="{{route('admin.faq.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    FAQ Manager
                 </a>
-
-                <a class="nav-link {{ mainMenuActive('admin/patient-master') }}"
-                    href="{{route('admin.patient-master.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-user-md"></i></div>
-                    Patient Manager
-                </a>
-
-                <a class="nav-link {{ mainMenuActive('admin/meeting-manager') }}"
-                    href="{{route('admin.meeting-manager.index')}}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-video"></i></div>
-                    Meeting Manager
-                </a>--}}
                 <a class="nav-link {{ mainMenuActive('admin/content-manager') }}"
                     href="{{route('admin.content-manager.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-file"></i></div>

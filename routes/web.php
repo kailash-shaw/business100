@@ -16,6 +16,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::match(['get', 'post'], 'profile', 'AdminMasterController@adminProfile')->name('adminProfile');
 
         Route::resource('content-manager', 'ContentManagerController');
+
+        Route::resource('skill', 'SkillController');
+        Route::resource('keyword', 'KeywordController');
+        Route::resource('faq', 'FaqController');
     });
 
     Route::get('/', 'AdminMasterController@loginRedirect');

@@ -12,10 +12,6 @@ use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 use DB;
 
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-
-
 class LoginController extends Controller
 {
 
