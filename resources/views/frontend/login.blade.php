@@ -30,7 +30,7 @@ Login
                 <!-- Breadcrumbs -->
                 <nav id="breadcrumbs" class="dark">
                     <ul>
-                        <li><a href="#">Home</a></li>
+                        <li><a href="{{url('/')}}">Home</a></li>
                         <li>Log In</li>
                     </ul>
                 </nav>
@@ -54,29 +54,66 @@ Login
                 <!-- Welcome Text -->
                 <div class="welcome-text">
                     <h3>We're glad to see you again!</h3>
-                    <span>Don't have an account? <a href="pages-register.html">Sign Up!</a></span>
+                    <span>Don't have an account? <a href="{{route('register')}}">Sign Up!</a></span>
                 </div>
+
+                @if ($errors->any())
+                <div class="alert alert-danger">
+                    {{-- <ul>
+                                    @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                    @endforeach
+                    </ul> --}}
+                    Please enter correct login information.
+                </div>
+                @endif
+
+                @if (Session::has('alert-danger'))
+                <div class="alert alert-danger">
+                    {{Session::get('alert-danger')}}
+                </div>
+                @endif
+
+
+                @if (Session::has('alert-success'))
+                <div class="alert alert-success">
+                    {{Session::get('alert-success')}}
+                </div>
+                @endif
+
+
 
                 <!-- Form -->
                 <form method="post" id="login-form">
+                    @csrf
                     <div class="input-with-icon-left">
                         <i class="icon-material-baseline-mail-outline"></i>
-                        <input type="text" class="input-text with-border" name="emailaddress" id="emailaddress"
-                            placeholder="Email Address" required />
+                        <input type="text" class="input-text with-border" name="email" id="emailaddress"
+                            placeholder="Email Address" required value="{{old('email')}}" />
+                        @if($errors->has('email'))
+                        <small class="f-s-12 text-danger">
+                            {{$errors->first('email')}}
+                        </small>
+                        @endif
                     </div>
 
                     <div class="input-with-icon-left">
                         <i class="icon-material-outline-lock"></i>
                         <input type="password" class="input-text with-border" name="password" id="password"
                             placeholder="Password" required />
+                        @if($errors->has('password'))
+                        <small class="f-s-12 text-danger">
+                            {{$errors->first('password')}}
+                        </small>
+                        @endif
                     </div>
                     <a href="#" class="forgot-password">Forgot Password?</a>
+
+
+                    <!-- Button -->
+                    <button class="button full-width button-sliding-icon ripple-effect margin-top-10" type="submit">Log
+                        In <i class="icon-material-outline-arrow-right-alt"></i></button>
                 </form>
-
-                <!-- Button -->
-                <button class="button full-width button-sliding-icon ripple-effect margin-top-10" type="submit"
-                    form="login-form">Log In <i class="icon-material-outline-arrow-right-alt"></i></button>
-
                 <!-- Social Login -->
                 <div class="social-login-separator"><span>or</span></div>
                 <div class="social-login-buttons">

@@ -155,6 +155,7 @@
      <!--  User Notifications / End -->
 
      <!-- User Menu -->
+     @if (Auth::check())
      <div class="header-widget">
 
          <!-- Messages -->
@@ -178,7 +179,10 @@
                          <div class="user-avatar status-online"><img
                                  src="{{url('frontend_assets')}}/images/user-avatar-small-01.jpg" alt=""></div>
                          <div class="user-name">
-                             Tom Smith <span>Freelancer</span>
+                             {{Auth::user()->first_name}} {{Auth::user()->last_name}}
+                             <span>
+                                 {{Auth::user()->hasRole('freelancer')?'Freelancer':'Employer'}}
+                             </span>
                          </div>
                      </div>
 
@@ -192,13 +196,25 @@
                  </div>
 
                  <ul class="user-menu-small-nav">
-                     <li><a href="{{url('frontend_assets')}}/dashboard.html"><i
-                                 class="icon-material-outline-dashboard"></i>
-                             Dashboard</a></li>
-                     <li><a href="{{url('frontend_assets')}}/dashboard-settings.html"><i
-                                 class="icon-material-outline-settings"></i> Settings</a></li>
-                     <li><a href="{{url('frontend_assets')}}/index-logged-out.html"><i
-                                 class="icon-material-outline-power-settings-new"></i> Logout</a>
+
+                     <li>
+                         <a
+                             href="{{Auth::user()->hasRole('freelancer')?route('freelancer.dashboard'):route('employer.dashboard')}}">
+                             <i class="icon-material-outline-dashboard"></i>
+                             Dashboard
+                         </a>
+                     </li>
+                     <li>
+                         <a
+                             href="{{Auth::user()->hasRole('freelancer')?route('freelancer.setting'):route('employer.setting')}}">
+                             <i class="icon-material-outline-settings"></i>
+                             Settings
+                         </a>
+                     </li>
+
+
+                     <li><a href="{{route('logout')}}"><i class="icon-material-outline-power-settings-new"></i>
+                             Logout</a>
                      </li>
                  </ul>
 
@@ -206,6 +222,8 @@
          </div>
 
      </div>
+     @endif
+
      <!-- User Menu / End -->
 
      <!-- Mobile Navigation Button -->

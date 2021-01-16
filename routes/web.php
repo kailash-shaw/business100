@@ -1,7 +1,10 @@
 <?php
-Route::get('/', 'EmployeeController@index');
-Route::get('login', 'EmployeeController@login');
-Route::get('register', 'EmployeeController@register');
+Route::get('/', 'HomeController@index');
+Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login');
+Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
+Route::get('logout', 'LoginController@logout')->name('logout');
+
+
 
 /***:- Admin section -:***/
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
@@ -31,14 +34,32 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
     Route::match(['get', 'post'], 'forget-password', 'AdminMasterController@adminForgetPassword')->name('adminForgetPassword');
 
-    // adminForgetPasswordChanged
     Route::get('admin-logout', 'AdminMasterController@adminLogout')->name('adminLogout');
 });
 
 
+/***:- Freelancer section -:***/
+Route::group(['prefix' => 'freelancer', 'as' => 'freelancer.'], function () {
+    Route::group(['middleware' => 'role:freelancer'], function () {
+        Route::get('/', 'FreelancerController@index');
 
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
+        Route::get('dashboard', 'FreelancerController@dashboard')->name('dashboard');
+        Route::get('setting', 'FreelancerController@setting')->name('setting');
+    });
+});
+
+
+/***:- Employer section -:***/
+Route::group(['prefix' => 'employer', 'as' => 'employer.'], function () {
+    Route::group(['middleware' => 'role:employer'], function () {
+        Route::get('/', 'EmployerController@index');
+        Route::get('dashboard', 'EmployerController@dashboard')->name('dashboard');
+        Route::get('setting', 'EmployerController@setting')->name('setting');
+    });
+});
+
+
+
 
 
 Route::get('/create_user', function () {
