@@ -11,8 +11,8 @@ Route::get('logout', 'LoginController@logout')->name('logout');
 Route::get('login/{provider}', 'SocialController@redirect');
 Route::get('login/{provider}/callback', 'SocialController@Callback');
 
-Route::get('login/twitter', 'SocialController@twitterRedirect');
-Route::get('login/twitter/callback', 'SocialController@TwitterCallback');
+// Route::get('login/twitter', 'SocialController@twitterRedirect');
+// Route::get('login/twitter/callback', 'SocialController@TwitterCallback');
 
 
 

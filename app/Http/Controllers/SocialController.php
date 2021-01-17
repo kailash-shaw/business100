@@ -11,11 +11,11 @@ class SocialController extends Controller
 {
     public function redirect($provider)
     {
-        return Socialite::driver($provider)->redirect();
+        // return Socialite::driver($provider)->redirect();
 
-        // return Socialite::driver('google')
-        // ->with(['hd' => 'example.com'])
-        // ->redirect();
+        return Socialite::driver($provider)
+            ->with(['user_type' => 'freelancer'])
+            ->redirect();
     }
 
     public function Callback($provider)
