@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Blog;
+use App\BlogTag;
 use App\Category;
 use App\Tag;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use Yajra\DataTables\Facades\DataTables;
@@ -12,6 +14,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 use DB;
+use File;
 
 class BlogController extends Controller
 {
@@ -115,7 +118,17 @@ class BlogController extends Controller
         # validation
         $this->customValidation($request);
         $data = $request->except('_token');
-        $data['description'] = htmlentities($data['blog_desc']);
+        $data['blog_desc'] = htmlentities($data['blog_desc']);
+        $data['blog_date'] = Carbon::now();
+
+        // blog_img
+        $banner_img = null;
+        if ($request->hasFile('file')) {
+            $files = $request->file('file');
+            $banner_img = uploadMultiImages($files, 'blog', null, ['thumbnail' => [100, null], 'preview' => [200, null]]);
+        }
+
+        $data['blog_img'] = $banner_img;
         Blog::create($data);
         $request->session()->flash('notify', [
             'title' => 'Data created successfully.',
@@ -131,9 +144,25 @@ class BlogController extends Controller
      * @param  \App\Glog  $blog
      * @return \Illuminate\Http\Response
      */
-    public function show(Blog $blog)
+    public function show(Request $request, $id)
     {
-        //
+
+        $id = decodeC($id);
+        $delete_data = Blog::findOrFail($id);
+        #delete existing file
+        if ((!empty($delete_data->pic) || !is_null($delete_data->pic)) && $delete_data->pic !== '') {
+            deleteImage('blog', $delete_data->pic);
+            $delete_data->pic = null;
+        }
+
+        $delete_data->update();
+
+        $request->session()->flash('notify', [
+            'title' => 'File deleted successfully.',
+            'message' => '',
+            'type' => 'success'
+        ]);
+        return redirect()->route('admin.blog.edit', encodeC($id));
     }
 
     /**
@@ -148,10 +177,20 @@ class BlogController extends Controller
         $id = decodeC($id);
         $data = Blog::findOrFail($id);
         if (!is_null($data)) {
-            $data->description = html_entity_decode($data->blog_desc);
+            $data->blog_desc = html_entity_decode($data->blog_desc);
         }
 
-        return view('admin.blog.blog', compact('data'));
+
+
+        $blog_id = BlogTag::where('blog_id', $id)->get();
+        if (count($blog_id)) {
+            $data->tags = $blog_id->pluck('tag_id')->toarray();
+        }
+
+
+        $category = Category::select('id', 'category_name')->get()->pluck('category_name', 'id')->toArray();
+        $tags = Tag::select('id', 'tag_name')->get()->pluck('tag_name', 'id')->toArray();
+        return view('admin.blog.blog', compact('data', 'category', 'tags'));
     }
 
     /**
@@ -168,8 +207,20 @@ class BlogController extends Controller
         #validation
         $this->customValidation($request, $id);
         $form_inputs = $request->except('_token', '_method');
-        $form_inputs['description'] = htmlentities($form_inputs['blog_desc']);
-        $update_data = Blog::where('id', $id)->update($form_inputs);
+        $form_inputs['blog_desc'] = htmlentities($form_inputs['blog_desc']);
+        $update_data = Blog::find($id);
+        if ($request->hasFile('file')) {
+            $files = $request->file('file');
+            // foreach($files as $key=>$image){
+            $img_name = uploadMultiImages($files, 'blog', $update_data->blog_img, ['thumbnail' => [100, null], 'preview' => [200, null]]);
+
+            $update_data->blog_img = $img_name;
+
+            //}
+        }
+
+
+        $update_data->update($form_inputs);
 
         $request->session()->flash('notify', [
             'title' => 'Data updated successfully.',
@@ -188,8 +239,18 @@ class BlogController extends Controller
     public function destroy(Request $request, $id)
     {
         $delete_data = Blog::findOrFail(decodeC($id));
-        $delete_data->status = '2';
-        $delete_data->update();
+
+        #delete existing file
+        if ((!empty($delete_data->blog_img) || !is_null($delete_data->blog_img)) && $delete_data->blog_img !== '') {
+            $imgPath = public_path() . '/uploads/blog/';
+            $originalPath = $imgPath . '/original/';
+            if (File::exists($originalPath . $delete_data->blog_img)) {
+                unlink($originalPath . $delete_data->blog_img);
+            }
+        }
+
+
+        $delete_data->delete();
 
         $request->session()->flash('notify', [
             'title' => 'Data deleted successfully.',

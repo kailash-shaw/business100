@@ -57,13 +57,13 @@ Blog Manager
 
 
             <div class="form-group row m-b-15">
-                <label class="col-form-label col-md-2">Title
+                <label class="col-form-label col-md-2">Blog Name
                     <i class="text-danger" data-toggle="tooltip" data-placement="top" title="Field is required.">*</i>
 
                 </label>
-                <div class="col-md-10">
-                    {!! Form::text('title', null, ['class' => 'form-control
-                    m-b-5','placeholder'=>'title','required'=>true,'maxlength'=>'255']) !!}
+                <div class="col-md-4">
+                    {!! Form::text('blog_name', null, ['class' => 'form-control
+                    m-b-5','placeholder'=>'name','required'=>true,'maxlength'=>'190']) !!}
 
                     <p>
                         @if($errors->has('title'))
@@ -72,6 +72,27 @@ Blog Manager
                         </small>
                         @endif
                     </p>
+                </div>
+
+                <label class="col-md-2 col-form-label">Featured Post :</label>
+                <div class="col-md-4">
+                    <div class="radio radio-css is-valid radio-inline">
+                        {!! Form::radio('featured_post', '1', null,['id'=>'yes']); !!}
+                        <label for="active" class="mr-2">Yes</label>
+
+                        {!! Form::radio('featured_post', '0', true,['id'=>'no']); !!}
+                        <label for="inactive">No</label>
+
+                    </div>
+
+                    @if($errors->has('featured_post'))
+                    <p>
+                        <small class="f-s-12 text-danger">
+                            {{$errors->first('featured_post')}}
+                        </small>
+                    </p>
+                    @endif
+
                 </div>
             </div>
             <div class="form-group row m-b-15">
@@ -119,23 +140,68 @@ Blog Manager
             <div class="form-group row m-b-15">
                 <label class="col-form-label col-md-2">Description</label>
                 <div class="col-md-10">
-                    {!! Form::textarea('description', null, ['class' => 'form-control
+                    {!! Form::textarea('blog_desc', null, ['class' => 'form-control
                     m-b-5','placeholder'=>'','id'=>'description']) !!}
 
-                    <p>
-                        @if($errors->has('description'))
+                    {{-- <p>
+                        @if($errors->has('blog_desc'))
                         <small class="f-s-12 text-grey-darker">
-                            {{$errors->first('description')}}
-                        </small>
-                        @endif
-                    </p>
+                            {{$errors->first('blog_desc')}}
+                    </small>
+                    @endif
+                    </p> --}}
                 </div>
             </div>
+            <div class="form-group row m-b-15">
+                <label class="col-form-label col-md-2">Photo
 
+                </label>
+                <div class="col-md-4">
+                    {!! Form::file('file', ['class' => 'm-b-5','placeholder'=>'pic']) !!}
+                    <small> <b>Image size : The best profile picture size is 200x200px </b></small>
+                    @if($errors->has('file'))
+                    <p>
+                        <small class="f-s-12 text-danger">
+                            {{$errors->first('file')}}
+                        </small>
+                    </p>
+                    @endif
+                </div>
+                @if (isset($data))
+
+                <div class="col-md-4">
+                    <a data-fancybox data-fancybox="pic"
+                        href={{is_null($data->pic) ? url('assets/img/default_profile_image.jpg') : url('uploads/moderator/original', $data->pic)}}>
+
+                        <img src="{{is_null($data->pic) ? url('assets/img/default_profile_image.jpg') : url('uploads/moderator/preview', $data->pic)}}"
+                            alt="" class="img img-thumbnail img-responsive" height="100" width="100"></a>
+
+
+                    @if (!is_null($data->pic))
+
+                    <a data-href="{{route( 'admin.moderator-master.show',encodeC($data->id))}}"
+                        href="javascript:void(0)" onclick="deleteProfile(this)" class="btn btn-danger ">
+                        <i class="fa fa-lg fa-trash"></i>
+
+                    </a>
+                    @endif
+
+                    @if($errors->has('pic'))
+                    <p>
+                        <small class="f-s-12 text-danger">
+                            {{$errors->first('pic')}}
+                        </small>
+                    </p>
+                    @endif
+                </div>
+                @endif
+
+            </div>
 
             <div class="form-group row m-b-15">
-                <label class="col-md-2 col-form-label">Status</label>
-                <div class="col-md-10">
+
+                <label class="col-md-2 col-form-label">Status :</label>
+                <div class="col-md-4">
                     <div class="radio radio-css is-valid radio-inline">
                         {!! Form::radio('status', '1', true,['id'=>'active']); !!}
                         <label for="active" class="mr-2">Active</label>
@@ -152,8 +218,8 @@ Blog Manager
                         </small>
                     </p>
                     @endif
-
                 </div>
+
             </div>
 
 
