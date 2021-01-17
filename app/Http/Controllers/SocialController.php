@@ -9,13 +9,16 @@ use App\User;
 
 class SocialController extends Controller
 {
-    public function redirect($provider)
+    public function redirect(Request $request, $provider)
     {
-        // return Socialite::driver($provider)->redirect();
+        $user_type = 'freelancer';
 
-        return Socialite::driver($provider)
-            ->with(['state' => 'freelancer'])
-            ->redirect();
+        $request->session()->put('user_type', $user_type);
+        return Socialite::driver($provider)->redirect();
+
+        // return Socialite::driver($provider)
+        //     ->with(['state' => 'freelancer'])
+        //     ->redirect();
     }
 
     public function Callback(Request $request, $provider)
@@ -23,7 +26,8 @@ class SocialController extends Controller
         // $userSocial     =   Socialite::driver($provider)->stateless()->user();
         $userSocial     =   Socialite::driver($provider)->user();
 
-        dd($userSocial, $request->all());
+        $user_type = $request->session()->get('user_type');
+        dd($userSocial, $user_type, $request->all());
         $users           =   User::where(['email' => $userSocial->getEmail()])->first();
 
         if ($users) {
