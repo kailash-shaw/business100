@@ -14,7 +14,7 @@ class SocialController extends Controller
         // return Socialite::driver($provider)->redirect();
 
         return Socialite::driver($provider)
-            ->with(['user_type' => 'freelancer'])
+            ->with(['state' => 'freelancer'])
             ->redirect();
     }
 
