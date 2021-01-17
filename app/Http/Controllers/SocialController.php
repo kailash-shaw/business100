@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Socialite;
 use Auth;
@@ -45,7 +46,9 @@ class SocialController extends Controller
                 $last_name = $userSocial->getName();
         }
 
+        $last_signedin_date = Carbon::now();
         if ($users) {
+            $users           =   User::where(['email' => $userSocial->getEmail()])->update(['last_signedin_date' => $last_signedin_date]);
             Auth::login($users);
         } else {
             //create new user
@@ -56,11 +59,11 @@ class SocialController extends Controller
                 'profile_pic'        => $userSocial->getAvatar(),
                 'provider_id'        => $userSocial->getId(),
                 'provider'           => $provider,
+                'status'             => 1,
+                'last_signedin_date' => $last_signedin_date
             ]);
-
-
-            Auth::loginUsingId($user->id);
-            // Auth::login($user);
+            Auth::login($user);
+            // Auth::loginUsingId($user->id);
 
             //assign role for user
             if ($user_type == 'freelancer') {
