@@ -58,6 +58,7 @@ class SocialController extends Controller
                 'provider'           => $provider,
             ]);
 
+            dd($user, $user->id);
             Auth::loginUsingId($user->id);
             // Auth::login($user);
 
