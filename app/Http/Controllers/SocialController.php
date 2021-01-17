@@ -58,8 +58,8 @@ class SocialController extends Controller
                 'provider'           => $provider,
             ]);
 
-            // Auth::loginUsingId($user->id);
-            Auth::login($user);
+            Auth::loginUsingId($user->id);
+            // Auth::login($user);
 
             //assign role for user
             if ($user_type == 'freelancer') {
