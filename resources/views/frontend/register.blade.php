@@ -144,9 +144,9 @@ Register
                 <div class="social-login-buttons">
                     <button class="facebook-login ripple-effect"><i class="icon-brand-facebook-f"></i> Register
                         via Facebook</button>
-                    <button class="google-login ripple-effect">
+                    <button class="google-login ripple-effect" onClick="redirect('{{url('login/google')}}')">
                         <i class="icon-brand-google-plus-g"></i>
-                        <a href="{{url('login/google')}}"> Register via Google+</a>
+                        Register via Google+
                     </button>
                 </div>
             </div>
@@ -179,6 +179,13 @@ Register
             backgroundColor: '#383838'
         });
     });
+
+
+    function redirect(url) {
+        var user_type = $('input[name=user_type]').val();
+        var url = `${url}?user_type=${user_type}`;
+        window.location.href = url;
+    }
 
 </script>
 

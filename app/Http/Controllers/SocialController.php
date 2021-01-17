@@ -11,69 +11,71 @@ class SocialController extends Controller
 {
     public function redirect(Request $request, $provider)
     {
-        $user_type = 'freelancer';
 
+
+        $user_type = $request->has('user_type') ? $request->input('user_type') : 'employer';
+        // dd($request->all(), $provider, $user_type);
         $request->session()->put('user_type', $user_type);
         return Socialite::driver($provider)->redirect();
-
-        // return Socialite::driver($provider)
-        //     ->with(['state' => 'freelancer'])
-        //     ->redirect();
     }
 
     public function Callback(Request $request, $provider)
     {
-        // $userSocial     =   Socialite::driver($provider)->stateless()->user();
-        $userSocial     =   Socialite::driver($provider)->user();
-
+        $userSocial     =   Socialite::driver($provider)->stateless()->user();
         $user_type = $request->session()->get('user_type');
-        dd($userSocial, $user_type, $request->all());
+
+        // dd($userSocial, $user_type, $request->all());
         $users           =   User::where(['email' => $userSocial->getEmail()])->first();
 
-        if ($users) {
-            Auth::login($users);
-            return redirect('/home');
-        } else {
+        switch ($provider) {
+            case 'facebook':
+                $first_name = $userSocial->offsetGet('first_name');
+                $last_name = $userSocial->offsetGet('last_name');
+                break;
 
-            $user = User::create([
-                'name'          => $userSocial->getName(),
-                'email'         => $userSocial->getEmail(),
-                'image'         => $userSocial->getAvatar(),
-                'provider_id'   => $userSocial->getId(),
-                'provider'      => $provider,
-            ]);
+            case 'google':
+                $first_name = $userSocial->offsetGet('given_name');
+                $last_name = $userSocial->offsetGet('family_name');
+                break;
 
+                // You can also add more provider option e.g. linkedin, twitter etc.
 
-            return redirect('/home');
+            default:
+                $first_name = $userSocial->getName();
+                $last_name = $userSocial->getName();
         }
-    }
-
-
-    public function twitterRedirect()
-    {
-        return Socialite::driver('twitter')->redirect();
-    }
-
-
-    public function TwitterCallback()
-    {
-        $twitterSocial =   Socialite::driver('twitter')->user();
-        $users       =   User::where(['email' => $twitterSocial->getEmail()])->first();
 
         if ($users) {
             Auth::login($users);
-            return redirect('/home');
         } else {
-
-            $user = User::firstOrCreate([
-                'name'          => $twitterSocial->getName(),
-                'email'         => $twitterSocial->getEmail(),
-                'image'         => $twitterSocial->getAvatar(),
-                'provider_id'   => $twitterSocial->getId(),
-                'provider'      => 'twitter',
+            //create new user
+            $user = User::create([
+                'first_name'         => $first_name,
+                'last_name'          => $last_name,
+                'email'              => $userSocial->getEmail(),
+                'profile_pic'        => $userSocial->getAvatar(),
+                'provider_id'        => $userSocial->getId(),
+                'provider'           => $provider,
             ]);
 
-            return redirect()->route('home');
+            // Auth::loginUsingId($user->id);
+            Auth::login($user);
+
+            //assign role for user
+            if ($user_type == 'freelancer') {
+                $user->assignRole(1);
+            } else {
+                $user->assignRole(2);
+            }
+
+            //remove user type from session
+            $request->session()->forget('user_type');
+
+            if (Auth::user()->hasRole('freelancer')) {
+                return redirect()->route('freelancer.dashboard');
+            } else if (Auth::user()->hasRole('employer')) {
+                return redirect()->route('employer.dashboard');
+            }
         }
     }
 }
