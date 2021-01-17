@@ -18,11 +18,11 @@ class SocialController extends Controller
             ->redirect();
     }
 
-    public function Callback($provider)
+    public function Callback(Request $request, $provider)
     {
         $userSocial     =   Socialite::driver($provider)->stateless()->user();
 
-        dd($userSocial);
+        dd($userSocial, $request->all());
         $users           =   User::where(['email' => $userSocial->getEmail()])->first();
 
         if ($users) {
