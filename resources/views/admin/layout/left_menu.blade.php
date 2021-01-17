@@ -57,7 +57,19 @@
                 </a>
                 <a class="nav-link {{ mainMenuActive('admin/keyword') }}" href="{{route('admin.keyword.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
-                    keyword Manager
+                    Keyword Manager
+                </a>
+                <a class="nav-link {{ mainMenuActive('admin/category') }}" href="{{route('admin.category.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Category Manager
+                </a>
+                <a class="nav-link {{ mainMenuActive('admin/tag') }}" href="{{route('admin.tag.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Tag Manager
+                </a>
+                <a class="nav-link {{ mainMenuActive('admin/blog') }}" href="{{route('admin.blog.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Blog Manager
                 </a>
                 <a class="nav-link {{ mainMenuActive('admin/faq') }}" href="{{route('admin.faq.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
