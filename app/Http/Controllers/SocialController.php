@@ -15,7 +15,7 @@ class SocialController extends Controller
 
 
         $user_type = $request->has('user_type') ? $request->input('user_type') : 'employer';
-        // dd($request->all(), $provider, $user_type);
+
         $request->session()->put('user_type', $user_type);
         return Socialite::driver($provider)->redirect();
     }
@@ -25,7 +25,6 @@ class SocialController extends Controller
         $userSocial     =   Socialite::driver($provider)->stateless()->user();
         $user_type = $request->session()->get('user_type');
 
-        // dd($userSocial, $user_type, $request->all());
         $users           =   User::where(['email' => $userSocial->getEmail()])->first();
 
         switch ($provider) {
@@ -62,8 +61,8 @@ class SocialController extends Controller
                 'status'             => 1,
                 'last_signedin_date' => $last_signedin_date
             ]);
-            Auth::login($user);
-            // Auth::loginUsingId($user->id);
+            // Auth::login($user);
+            Auth::loginUsingId($user->id);
 
             //assign role for user
             if ($user_type == 'freelancer') {

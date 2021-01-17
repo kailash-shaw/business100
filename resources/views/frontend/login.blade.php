@@ -119,7 +119,8 @@ Login
                 <div class="social-login-buttons">
                     <button class="facebook-login ripple-effect"><i class="icon-brand-facebook-f"></i> Log In
                         via Facebook</button>
-                    <button class="google-login ripple-effect"><i class="icon-brand-google-plus-g"></i> Log In
+                    <button class="google-login ripple-effect" onClick="redirect('{{url('login/google')}}')"><i
+                            class="icon-brand-google-plus-g"></i> Log In
                         via Google+</button>
                 </div>
             </div>
@@ -152,6 +153,12 @@ Login
             backgroundColor: '#383838'
         });
     });
+
+
+    function redirect(url) {
+        var url = `${url}`;
+        window.location.href = url;
+    }
 
 </script>
 @endpush

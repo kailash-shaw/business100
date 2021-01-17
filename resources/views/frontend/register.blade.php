@@ -142,6 +142,7 @@ Register
                 <!-- Social Login -->
                 <div class="social-login-separator"><span>or</span></div>
                 <div class="social-login-buttons">
+                    <input type="hidden" name="social_user_type" id="social_user_type" value="">
                     <button class="facebook-login ripple-effect"><i class="icon-brand-facebook-f"></i> Register
                         via Facebook</button>
                     <button class="google-login ripple-effect" onClick="redirect('{{url('login/google')}}')">
@@ -167,6 +168,9 @@ Register
 @push('inline_js')
 <!-- Snackbar // documentation: https://www.polonel.com/snackbar/ -->
 <script>
+    var user_type = $('input[name=user_type]:checked').val();
+    $('input[name=social_user_type]').val(user_type);
+
     // Snackbar for user status switcher
     $('#snackbar-user-status label').click(function () {
         Snackbar.show({
@@ -180,9 +184,13 @@ Register
         });
     });
 
+    $('input[name=user_type]').change(function () {
+        var user_type = $('input[name=user_type]:checked').val();
+        $('input[name=social_user_type]').val(user_type);
+    });
 
     function redirect(url) {
-        var user_type = $('input[name=user_type]').val();
+        var user_type = $('input[name=social_user_type]').val();
         var url = `${url}?user_type=${user_type}`;
         window.location.href = url;
     }
