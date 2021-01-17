@@ -20,7 +20,8 @@ class SocialController extends Controller
 
     public function Callback(Request $request, $provider)
     {
-        $userSocial     =   Socialite::driver($provider)->stateless()->user();
+        // $userSocial     =   Socialite::driver($provider)->stateless()->user();
+        $userSocial     =   Socialite::driver($provider)->user();
 
         dd($userSocial, $request->all());
         $users           =   User::where(['email' => $userSocial->getEmail()])->first();
