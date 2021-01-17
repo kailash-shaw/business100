@@ -58,7 +58,7 @@ class SocialController extends Controller
                 'provider'           => $provider,
             ]);
 
-            dd($user, $user->id);
+
             Auth::loginUsingId($user->id);
             // Auth::login($user);
 
@@ -71,7 +71,7 @@ class SocialController extends Controller
 
             //remove user type from session
             $request->session()->forget('user_type');
-
+            // dd($user, $user->id, Auth::user()->hasRole('freelancer'), Auth::user()->hasRole('employer'));
             if (Auth::user()->hasRole('freelancer')) {
                 return redirect()->route('freelancer.dashboard');
             } else if (Auth::user()->hasRole('employer')) {
