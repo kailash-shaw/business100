@@ -144,8 +144,10 @@ Register
                 <div class="social-login-buttons">
                     <button class="facebook-login ripple-effect"><i class="icon-brand-facebook-f"></i> Register
                         via Facebook</button>
-                    <button class="google-login ripple-effect"><i class="icon-brand-google-plus-g"></i> Register
-                        via Google+</button>
+                    <button class="google-login ripple-effect">
+                        <i class="icon-brand-google-plus-g"></i>
+                        <a href="{{url('login/google')}}"> Register via Google+</a>
+                    </button>
                 </div>
             </div>
 

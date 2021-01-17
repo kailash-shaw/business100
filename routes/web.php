@@ -6,6 +6,18 @@ Route::get('logout', 'LoginController@logout')->name('logout');
 
 
 
+
+
+Route::get('login/{provider}', 'SocialController@redirect');
+Route::get('login/{provider}/callback', 'SocialController@Callback');
+
+Route::get('login/twitter', 'SocialController@twitterRedirect');
+Route::get('login/twitter/callback', 'SocialController@TwitterCallback');
+
+
+
+
+
 /***:- Admin section -:***/
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
@@ -61,8 +73,6 @@ Route::group(['prefix' => 'employer', 'as' => 'employer.'], function () {
         Route::get('setting', 'EmployerController@setting')->name('setting');
     });
 });
-
-
 
 
 

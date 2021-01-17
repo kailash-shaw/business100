@@ -181,8 +181,12 @@ return [
 
         Spatie\Permission\PermissionServiceProvider::class,
 
+        Laravel\Socialite\SocialiteServiceProvider::class,
+
         Intervention\Image\ImageServiceProvider::class,
         App\Providers\ToDayEventProvider::class,
+
+
     ],
 
     /*
@@ -238,6 +242,8 @@ return [
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
 
         'Image' => Intervention\Image\Facades\Image::class,
+        'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+
 
     ],
 
