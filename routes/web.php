@@ -2,20 +2,14 @@
 Route::get('/', 'HomeController@index');
 Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login');
 Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
-Route::get('logout', 'LoginController@logout')->name('logout');
-
-
-
-
 
 Route::get('login/{provider}', 'SocialController@redirect');
 Route::get('login/{provider}/callback', 'SocialController@Callback');
 
-// Route::get('login/twitter', 'SocialController@twitterRedirect');
-// Route::get('login/twitter/callback', 'SocialController@TwitterCallback');
+Route::get('logout', 'LoginController@logout')->name('logout');
 
-
-
+Route::get('blog-list', 'HomeController@blogList');
+Route::get('blog-detail/{id}', 'HomeController@blogDetail');
 
 
 /***:- Admin section -:***/
