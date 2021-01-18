@@ -4579,7 +4579,7 @@ span.blog-item-tag {
 	box-shadow: none;
 	margin-bottom: 0;
 	padding: 30px 35px;
-	padding-right: 80px;
+	padding-right: 140px;
 	border-radius: 0;
 }
 
@@ -15584,3 +15584,50 @@ ul.dashboard-box-list > li:hover {
 	.padding-left-90 { padding-left: 90px !important; }
 	.padding-left-95 { padding-left: 95px !important; }
 	.padding-left-100 { padding-left: 100px !important; }
+
+
+.matching{
+	color: #2a41e8 !important;
+}
+
+.featured{
+	color: #2a41e8 !important;
+	text-weight: bold !important;
+}
+.compact-list-layout .job-listing span.cart-icon {
+    top: 50%;
+    transform: translateY(-51%);
+}
+
+span.cart-icon {
+    font-size: 20px;
+    position: absolute;
+    z-index: 101;
+    right: 94px;
+    top: 35px;
+    cursor: pointer;
+    background-color: #eee;
+    color: #c0c0c0;
+    display: block;
+    height: 39px;
+    width: 39px;
+    border-radius: 50%;
+    transition: all 0.4s;
+    line-height: 27px;
+}
+
+.cart-icon:before {
+    transition: transform 0.4s cubic-bezier(.8,-.41,.19,2.5);
+    font-family: "Material-Icons";
+    position: absolute;
+    right: 0;
+    left: 0;
+    text-align: center;
+    top: 6px;
+    content: "\e985";
+}
+
+.cart-icon:hover {
+    background-color: #333;
+    color: #fff;
+}

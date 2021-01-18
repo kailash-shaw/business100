@@ -6,7 +6,7 @@
 @endsection
 
 @section('page_title')
-Activity Manager
+Blog Manager
 @endsection
 
 @section('page_heading')
@@ -14,7 +14,7 @@ Activity Manager
 <div class="row">
     <div class="col-8 col-sm-9 list-heading">
         <h3 class="mt-2">
-            Activity Manager
+            Blog Manager
         </h3>
     </div>
     <div class="col-4 col-sm-3 text-right"><a data-toggle="tooltip" data-placement="right" title="Add"
@@ -37,12 +37,10 @@ Activity Manager
                 <thead>
                     <tr>
                         <th width="10px">SL</th>
-                        <th class="text-nowrap">Activity Name</th>
-                        <th class="text-nowrap">Parent Activity Name</th>
-                        <th width="70px" class="text-nowrap dt-action ">Sequence No.</th>
-                        <th width="70px" class="text-nowrap dt-status text-center">Status</th>
-                        <th width="70px" class="text-nowrap dt-status text-center">Status</th>
-                        <th width="70px" class="text-nowrap dt-status text-center">Status</th>
+                        <th class="text-nowrap">Category Name</th>
+                        <th class="text-nowrap">Blog Name</th>
+                        <th class="text-nowrap">Featured Post</th>
+                        <th width="70px" class="text-nowrap dt-action ">Comment No.</th>
                         <th width="70px" class="text-nowrap dt-status text-center">Status</th>
                         <th width="80px" class="text-nowrap dt-action text-center">Action</th>
                     </tr>
@@ -103,13 +101,10 @@ Activity Manager
                     name: 'cat.category_name'
                 },
                 {
-                    data: 'bolg_name',
+                    data: 'blog_name',
                     name: 'blog.name'
                 },
-                {
-                    data: 'blog_date',
-                    name: 'blog.blog_date'
-                },
+
                 {
                     data: 'featured_post',
                     name: 'blog.featured_post'

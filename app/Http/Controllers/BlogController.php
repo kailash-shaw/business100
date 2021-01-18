@@ -30,12 +30,12 @@ class BlogController extends Controller
                 ->leftJoin('categories as cat', 'cat.id', '=', 'blog.cat_id')
                 ->where('blog.status', '!=', '2')
                 ->select([
-                    'blog.id', 'blog.bolg_name', 'blog.blog_date', 'blog.featured_post', 'blog.comment_no', 'blog.status', 'cat.category_name'
+                    'blog.id', 'blog.blog_name', 'blog.blog_date', 'blog.featured_post', 'blog.comment_no', 'blog.status', 'cat.category_name'
                 ]);
             $order = $request->input('order');
 
             if (is_null($order)) {
-                $data->orderByRaw('case when blog.bolg_name is null then 1 else 0 end,blog.id desc, blog.bolg_name asc');
+                $data->orderByRaw('case when blog.blog_name is null then 1 else 0 end, blog.id desc, blog.blog_name asc');
             }
 
             //->get()->toArray();
@@ -117,10 +117,10 @@ class BlogController extends Controller
     {
         # validation
         $this->customValidation($request);
-        $data = $request->except('_token');
+        $tags = $request->input('tags') ? $request->input('tags') : [];
+        $data = $request->except('_token', 'tags', 'file');
         $data['blog_desc'] = htmlentities($data['blog_desc']);
         $data['blog_date'] = Carbon::now();
-
         // blog_img
         $banner_img = null;
         if ($request->hasFile('file')) {
@@ -129,7 +129,21 @@ class BlogController extends Controller
         }
 
         $data['blog_img'] = $banner_img;
-        Blog::create($data);
+
+        $blog_id =  Blog::create($data);
+
+        if ($request->has('tags')) {
+            $tag_id = $request->input('tags');
+            if (count($tag_id) > 0) {
+                $groupID = array_filter($tag_id);
+                foreach ($groupID as $key => $value) {
+                    BlogTag::create([
+                        'blog_id' => $blog_id->id,
+                        'tag_id' => $value,
+                    ]);
+                }
+            }
+        }
         $request->session()->flash('notify', [
             'title' => 'Data created successfully.',
             'message' => '',
@@ -149,10 +163,11 @@ class BlogController extends Controller
 
         $id = decodeC($id);
         $delete_data = Blog::findOrFail($id);
+
         #delete existing file
-        if ((!empty($delete_data->pic) || !is_null($delete_data->pic)) && $delete_data->pic !== '') {
-            deleteImage('blog', $delete_data->pic);
-            $delete_data->pic = null;
+        if ((!empty($delete_data->blog_img) || !is_null($delete_data->blog_img)) && $delete_data->blog_img !== '') {
+            deleteImage('blog', $delete_data->blog_img);
+            $delete_data->blog_img = null;
         }
 
         $delete_data->update();
@@ -206,7 +221,7 @@ class BlogController extends Controller
 
         #validation
         $this->customValidation($request, $id);
-        $form_inputs = $request->except('_token', '_method');
+        $form_inputs = $request->except('_token', '_method', 'tags', 'file');
         $form_inputs['blog_desc'] = htmlentities($form_inputs['blog_desc']);
         $update_data = Blog::find($id);
         if ($request->hasFile('file')) {
@@ -219,9 +234,22 @@ class BlogController extends Controller
             //}
         }
 
-
         $update_data->update($form_inputs);
 
+        //delete old and insert new
+        BlogTag::where('blog_id', $id)->delete();
+        if ($request->has('tags')) {
+            $tag_id = $request->input('tags');
+            if (count($tag_id) > 0) {
+                $tagID = array_filter($tag_id);
+                foreach ($tagID as $key => $value) {
+                    BlogTag::create([
+                        'blog_id' => $id,
+                        'tag_id' => $value,
+                    ]);
+                }
+            }
+        }
         $request->session()->flash('notify', [
             'title' => 'Data updated successfully.',
             'message' => '',
@@ -249,6 +277,7 @@ class BlogController extends Controller
             }
         }
 
+        BlogTag::where('blog_id', $delete_data->id)->delete();
 
         $delete_data->delete();
 
@@ -272,12 +301,13 @@ class BlogController extends Controller
 
         $rules = [
             'cat_id' => 'required',
-            'bolg_name' => 'required',
+            'blog_name' => 'required',
             'status' => 'required',
+            'file' => 'mimes:jpeg,jpg,png|max:2048|dimensions:min_width=100,min_height=100'
         ];
         $message = [
             'cat_id.required' => 'A category name is required',
-            'bolg_name.required' => 'A blog name is required',
+            'blog_name.required' => 'A blog name is required',
             'status.required' => 'A status is required',
             // 'status.required' => 'A group master status is required',
         ];

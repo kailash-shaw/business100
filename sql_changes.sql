@@ -10,3 +10,9 @@ ALTER TABLE `users` ADD `phone_no` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE ut
 ALTER TABLE `users` ADD `provider` VARCHAR(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL AFTER `remember_token`, ADD `provider_id` VARCHAR(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL AFTER `provider`;
 
 ALTER TABLE `users` ADD `profile_pic` VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL AFTER `dob`;
+
+/**:- 18-01_2021 -:**/
+
+ALTER TABLE `blogs` CHANGE `bolg_name` `blog_name` VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL;
+
+

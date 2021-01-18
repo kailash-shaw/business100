@@ -119,7 +119,6 @@ if (!function_exists('uploadMultiImages')) {
 
 function deleteImage($folder_name, $file_name, $sub_folder_name = ['original', 'preview', 'thumbnail'])
 {
-    //dd($folder_name,$file_name);
     $imgPath = public_path() . '/uploads/' . $folder_name;
     $existing_folder = $sub_folder_name;
     foreach ($existing_folder as $folder) {
