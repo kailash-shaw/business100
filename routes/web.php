@@ -11,6 +11,9 @@ Route::get('logout', 'LoginController@logout')->name('logout');
 Route::get('blog-list', 'HomeController@blogList');
 Route::get('blog-detail/{id}', 'HomeController@blogDetail');
 
+Route::get('job-list', 'HomeController@jobList');
+Route::get('job-detail/{id}', 'HomeController@jobDetail');
+
 
 /***:- Admin section -:***/
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {

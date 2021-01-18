@@ -54,7 +54,7 @@ Blog List
 
 
 
-                    @forelse ($blogPagination as $item)
+                    @forelse ($featuredPost as $item)
                     <a href="{{url('blog-detail',$item['id'])}}" class="blog-compact-item-container">
                         <div class="blog-compact-item">
                             <img src="{{is_null($item['blog_img']) ? url('frontend_assets/images/blog-04a.jpg') : url('uploads/blog/original', $item['blog_img'])}}"

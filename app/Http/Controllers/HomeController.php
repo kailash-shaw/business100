@@ -15,14 +15,13 @@ class HomeController extends Controller
 
     public function blogList(Request $request)
     {
-
-        $blogList = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->limit(6)->get()->toArray();
-        $blogPagination = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->paginate(4);
         $tagList = Tag::get()->toArray();
+        $featuredPost = Blog::with(['getCategory', 'getTags'])->where('featured_post', 1)->orderBy('blog_date', 'desc')->limit(6)->get()->toArray();
+        $blogPagination = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->paginate(4);
 
-        // dd($blogList, $tagList, $blogPagination);
-        return view('frontend.blog_list', compact('tagList', 'blogList', 'blogPagination'));
+        return view('frontend.blog_list', compact('tagList', 'featuredPost', 'blogPagination'));
     }
+
     public function blogDetail(Request $request, $id)
     {
 
@@ -30,5 +29,22 @@ class HomeController extends Controller
 
         $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
         return view('frontend.blog_detail', compact('tagList', 'blogDetail'));
+    }
+    public function jobList(Request $request)
+    {
+        $tagList = Tag::get()->toArray();
+        $featuredPost = Blog::with(['getCategory', 'getTags'])->where('featured_post', 1)->orderBy('blog_date', 'desc')->limit(6)->get()->toArray();
+        $blogPagination = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->paginate(4);
+
+        return view('frontend.job_list', compact('tagList', 'featuredPost', 'blogPagination'));
+    }
+
+    public function jobDetail(Request $request, $id)
+    {
+
+        $tagList = Tag::get()->toArray();
+
+        $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
+        return view('frontend.job_detail', compact('tagList', 'blogDetail'));
     }
 }
