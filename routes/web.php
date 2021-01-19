@@ -32,6 +32,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::resource('category', 'CategoryController');
         Route::resource('tag', 'TagController');
         Route::resource('blog', 'BlogController');
+        Route::resource('job', 'JobController');
 
         Route::resource('faq', 'FaqController');
     });

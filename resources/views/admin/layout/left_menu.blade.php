@@ -71,6 +71,10 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Blog Manager
                 </a>
+                <a class="nav-link {{ mainMenuActive('admin/job') }}" href="{{route('admin.job.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Job Manager
+                </a>
                 <a class="nav-link {{ mainMenuActive('admin/faq') }}" href="{{route('admin.faq.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     FAQ Manager

@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Blog;
+use App\Category;
+use App\ContractType;
+use App\EmploymentType;
+use App\Job;
 use App\Tag;
 use Illuminate\Http\Request;
 
@@ -33,18 +37,23 @@ class HomeController extends Controller
     public function jobList(Request $request)
     {
         $tagList = Tag::get()->toArray();
-        $featuredPost = Blog::with(['getCategory', 'getTags'])->where('featured_post', 1)->orderBy('blog_date', 'desc')->limit(6)->get()->toArray();
-        $blogPagination = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->paginate(4);
+        $employmentType = EmploymentType::get()->toArray();
+        $contractType = ContractType::get()->toArray();
+        $categoryList = Category::get()->toArray();
 
-        return view('frontend.job_list', compact('tagList', 'featuredPost', 'blogPagination'));
+        $jobPagination = Job::with(['employmentType', 'contractType'])->orderBy('id', 'desc')->paginate(8);
+
+        // dd($employmentType, $contractType, $jobPagination);
+
+        return view('frontend.job_list', compact('tagList', 'employmentType', 'contractType', 'jobPagination', 'categoryList'));
     }
 
     public function jobDetail(Request $request, $id)
     {
 
-        $tagList = Tag::get()->toArray();
+        // $tagList = Tag::get()->toArray();
 
-        $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
-        return view('frontend.job_detail', compact('tagList', 'blogDetail'));
+        $jobDetail = Job::with(['employmentType', 'contractType'])->findOrFail($id);
+        return view('frontend.job_detail', compact('jobDetail'));
     }
 }

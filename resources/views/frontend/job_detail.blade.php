@@ -27,11 +27,12 @@ Job Detail
                 <div class="single-page-header-inner">
                     <div class="left-side">
                         <div class="header-image"><a href="single-company-profile.html"><img
-                                    src="images/company-logo-03a.png" alt=""></a></div>
+                                    src="{{is_null($jobDetail->logo) ? url('frontend_assets/images/company-logo-03a.png') : url('uploads/job/original', $jobDetail->logo)}}"
+                                    alt=""></a></div>
                         <div class="header-details">
-                            <h3>Restaurant General Manager</h3>
+                            <h3>{{$jobDetail->job_title}}</h3>
                             <h5>About the Employer</h5>
-                            <ul>
+                            {{-- <ul>
                                 <li><a href="single-company-profile.html"><i class="icon-material-outline-business"></i>
                                         King</a></li>
                                 <li>
@@ -41,13 +42,14 @@ Job Detail
                                 <li>
                                     <div class="verified-badge-with-title">Verified</div>
                                 </li>
-                            </ul>
+                            </ul> --}}
                         </div>
                     </div>
                     <div class="right-side">
                         <div class="salary-box">
                             <div class="salary-type">Annual Salary</div>
-                            <div class="salary-amount">$35k - $38k</div>
+                            <div class="salary-amount">${{$jobDetail->start_salary}}k - ${{$jobDetail->end_salary}}k
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -67,19 +69,9 @@ Job Detail
 
             <div class="single-page-section">
                 <h3 class="margin-bottom-25">Job Description</h3>
-                <p>Leverage agile frameworks to provide a robust synopsis for high level overviews. Iterative approaches
-                    to corporate strategy foster collaborative thinking to further the overall value proposition.
-                    Organically grow the holistic world view of disruptive innovation via workplace diversity and
-                    empowerment.</p>
+                <p>{!! html_entity_decode($jobDetail->job_description) !!}</p>
 
-                <p>Bring to the table win-win survival strategies to ensure proactive domination. At the end of the day,
-                    going forward, a new normal that has evolved from generation X is on the runway heading towards a
-                    streamlined cloud solution. User generated content in real-time will have multiple touchpoints for
-                    offshoring.</p>
 
-                <p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override
-                    the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the
-                    information highway will close the loop on focusing solely on the bottom line.</p>
             </div>
 
             <div class="single-page-section">
@@ -87,7 +79,7 @@ Job Detail
                 <div id="single-job-map-container">
                     <div id="singleListingMap" data-latitude="51.507717" data-longitude="-0.131095"
                         data-map-icon="im im-icon-Hamburger"></div>
-                    <a href="#" id="streetView">Street View</a>
+                    <a href="#" id="streetView">{{$jobDetail->location}}</a>
                 </div>
             </div>
 
@@ -176,22 +168,22 @@ Job Detail
                                 <li>
                                     <i class="icon-material-outline-location-on"></i>
                                     <span>Location</span>
-                                    <h5>London, United Kingdom</h5>
+                                    <h5>{{$jobDetail->location}}</h5>
                                 </li>
                                 <li>
                                     <i class="icon-material-outline-business-center"></i>
                                     <span>Job Type</span>
-                                    <h5>Full Time</h5>
+                                    <h5>{{$jobDetail->location}}</h5>
                                 </li>
                                 <li>
                                     <i class="icon-material-outline-local-atm"></i>
                                     <span>Salary</span>
-                                    <h5>$35k - $38k</h5>
+                                    <h5>${{$jobDetail->start_salary}}k - ${{$jobDetail->end_salary}}k</h5>
                                 </li>
                                 <li>
                                     <i class="icon-material-outline-access-time"></i>
                                     <span>Date Posted</span>
-                                    <h5>2 days ago</h5>
+                                    <h5>{{$jobDetail->created_at}}</h5>
                                 </li>
                             </ul>
                         </div>

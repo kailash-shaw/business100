@@ -80,23 +80,25 @@ Job List
 
             <div class="listings-container compact-list-layout margin-top-35">
 
+                @forelse ($jobPagination as $item)
                 <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
+                <a href="{{url('job-detail',$item['id'])}}" class="job-listing">
 
                     <!-- Job Listing Details -->
                     <div class="job-listing-details">
 
                         <!-- Logo -->
                         <div class="job-listing-company-logo">
-                            <img src="images/company-logo-01.png" alt="">
+                            <img src="{{is_null($item['logo']) ? url('frontend_assets/images/company-logo-05.png') : url('uploads/job/original', $item['logo'])}}"
+                                alt="">
                         </div>
 
                         <!-- Details -->
                         <div class="job-listing-description">
-                            <h3 class="job-listing-title">Bilingual Event Support Specialist</h3>
+                            <h3 class="job-listing-title">{{$item['job_title']}}</h3>
 
                             <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
+                            {{-- <div class="job-listing-footer">
                                 <ul>
                                     <li><i class="icon-material-outline-business"></i> Hexagon <div
                                             class="verified-badge" title="Verified Employer" data-tippy-placement="top">
@@ -108,7 +110,7 @@ Job List
                                 <div class="task-tags">
                                     <span>Matching: 75%</span>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
 
                         <!-- Bookmark -->
@@ -117,243 +119,10 @@ Job List
 
                     </div>
                 </a>
+                @empty
+                No Job
+                @endforelse
 
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-05.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Competition Law Officer</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Laxo</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                    <li class="featured"><mark class="color">Featured</mark></li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-02.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Barista and Cashier</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Coffee</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                    <li class="featured"><mark class="color">Featured</mark></li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-03.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Restaurant General Manager</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> King <div class="verified-badge"
-                                            title="Verified Employer" data-tippy-placement="top"></div>
-                                    </li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-05.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">International Marketing Coordinator</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Skyist</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-04.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Administrative Assistant</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Mates</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-05.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Construction Labourers</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Podous</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
-
-                <!-- Job Listing -->
-                <a href="single-job-page.html" class="job-listing">
-
-                    <!-- Job Listing Details -->
-                    <div class="job-listing-details">
-
-                        <!-- Logo -->
-                        <div class="job-listing-company-logo">
-                            <img src="images/company-logo-06.png" alt="">
-                        </div>
-
-                        <!-- Details -->
-                        <div class="job-listing-description">
-                            <h3 class="job-listing-title">Human Resources Consultant</h3>
-
-                            <!-- Job Listing Footer -->
-                            <div class="job-listing-footer">
-                                <ul>
-                                    <li><i class="icon-material-outline-business"></i> Trideo</li>
-                                    <li><i class="icon-material-outline-location-on"></i> San Francissco</li>
-                                </ul>
-                                <div class="task-tags">
-                                    <span>Matching: 75%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
-                    </div>
-                </a>
             </div>
 
 
@@ -363,7 +132,11 @@ Job List
                 <div class="col-md-12">
                     <!-- Pagination -->
                     <div class="pagination-container margin-top-60 margin-bottom-60">
-                        <nav class="pagination">
+
+                        {{ $jobPagination->links() }}
+
+
+                        {{-- <nav class="pagination">
                             <ul>
                                 <li class="pagination-arrow"><a href="#"><i
                                             class="icon-material-outline-keyboard-arrow-left"></i></a></li>
@@ -374,7 +147,7 @@ Job List
                                 <li class="pagination-arrow"><a href="#"><i
                                             class="icon-material-outline-keyboard-arrow-right"></i></a></li>
                             </ul>
-                        </nav>
+                        </nav> --}}
                     </div>
                 </div>
             </div>
@@ -417,8 +190,13 @@ Job List
                     <h3>Category</h3>
                     <select class="selectpicker" multiple data-selected-text-format="count" data-size="7"
                         title="All Categories">
-                        <option>Accounting and Finance</option>
-                        <option>Clerical & Data Entry</option>
+                        @forelse ($categoryList as $item)
+                        <option>{{$item['category_name']}}</option>
+                        @empty
+                        <option>No category</option>
+
+                        @endforelse
+                        {{-- <option>Clerical & Data Entry</option>
                         <option>Counseling</option>
                         <option>Court Administration</option>
                         <option>Human Resources</option>
@@ -427,7 +205,7 @@ Job List
                         <option>Law Enforcement</option>
                         <option>Management</option>
                         <option>Miscellaneous</option>
-                        <option>Public Relations</option>
+                        <option>Public Relations</option> --}}
                     </select>
                 </div>
 
@@ -436,7 +214,24 @@ Job List
                     <h3>Job Type</h3>
 
                     <div class="switches-list">
+
+                        @forelse ($contractType as $item)
+                        {{-- <a href="{{url('/')}}"><span>{{$item['name']}}</span></a> --}}
+
                         <div class="switch-container">
+                            <label class="switch">
+                                <input type="checkbox"><span class="switch-button"></span>
+                                {{$item['name']}}</label>
+                        </div>
+
+
+                        @empty
+                        #
+                        @endforelse
+
+
+
+                        {{-- <div class="switch-container">
                             <label class="switch"><input type="checkbox"><span class="switch-button"></span>
                                 Freelance</label>
                         </div>
@@ -458,7 +253,7 @@ Job List
                         <div class="switch-container">
                             <label class="switch"><input type="checkbox"><span class="switch-button"></span>
                                 Temporary</label>
-                        </div>
+                        </div> --}}
                     </div>
 
                 </div>
@@ -478,6 +273,15 @@ Job List
                     <h3>Tags</h3>
 
                     <div class="tags-container">
+                        @forelse ($tagList as $key=> $item)
+                        <div class="tag">
+                            <input type="checkbox" id="tag{{$key}}" />
+                            <label for="tag{{$key}}">{{$item['tag_name']}}</label>
+                        </div>
+                        @empty
+                        #
+                        @endforelse
+                        {{--
                         <div class="tag">
                             <input type="checkbox" id="tag1" />
                             <label for="tag1">front-end dev</label>
@@ -505,7 +309,7 @@ Job List
                         <div class="tag">
                             <input type="checkbox" id="tag7" />
                             <label for="tag7">wordpress</label>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="clearfix"></div>
                 </div>
