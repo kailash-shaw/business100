@@ -133,7 +133,7 @@ Job List
                     <!-- Pagination -->
                     <div class="pagination-container margin-top-60 margin-bottom-60">
 
-                        {{ $jobPagination->links() }}
+                        {{ $jobPagination->links('pagination.default') }}
 
 
                         {{-- <nav class="pagination">

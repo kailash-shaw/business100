@@ -131,17 +131,9 @@ Blog List
                     <div class="col-md-12">
                         <!-- Pagination -->
                         <div class="pagination-container margin-top-10 margin-bottom-20">
-                            <nav class="pagination">
-                                <ul>
-                                    {{ $blogPagination->links() }}
 
-                                    {{-- <li><a href="#" class="current-page ripple-effect">1</a></li>
-                                    <li><a href="#" class="ripple-effect">2</a></li>
-                                    <li><a href="#" class="ripple-effect">3</a></li>
-                                    <li class="pagination-arrow"><a href="#" class="ripple-effect"><i
-                                                class="icon-material-outline-keyboard-arrow-right"></i></a></li> --}}
-                                </ul>
-                            </nav>
+                            {{ $blogPagination->links('pagination.default') }}
+
                         </div>
                     </div>
                 </div>
