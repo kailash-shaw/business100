@@ -30,8 +30,8 @@ Blog Detail
                 <!-- Breadcrumbs -->
                 <nav id="breadcrumbs" class="dark">
                     <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Blog</a></li>
+                        <li><a href="{{url('/')}}">Home</a></li>
+                        <li><a href="{{url('blog-list')}}">Blog</a></li>
                         <li>Blog Post</li>
                     </ul>
                 </nav>

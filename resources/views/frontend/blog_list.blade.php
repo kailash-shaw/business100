@@ -99,7 +99,7 @@ Blog List
 
                 @forelse ($blogPagination as $item)
                 <!-- Blog Post -->
-                <a href="pages-blog-post.html" class="blog-post">
+                <a href="{{url('blog-detail',$item['id'])}}" class="blog-post">
                     <!-- Blog Post Thumbnail -->
                     <div class="blog-post-thumbnail">
                         <div class="blog-post-thumbnail-inner">
