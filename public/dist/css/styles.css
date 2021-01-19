@@ -350,9 +350,11 @@ progress {
     -webkit-appearance: none;
     outline-style: none;
 }
+
 *:focus {
     outline: none;
-   }
+}
+
 [type=search]::-webkit-search-decoration {
     -webkit-appearance: none;
 }
@@ -4932,6 +4934,7 @@ input[type=button].btn-block {
     background: #fff;
     padding: 8px;
 }
+
 .navbar-dark .navbar-brand:hover,
 .navbar-dark .navbar-brand:focus {
     color: #fff;
@@ -5288,8 +5291,8 @@ input[type=button].btn-block {
 .page-item.active .page-link {
     z-index: 3;
     color: #fff;
-    background-color: #50be8f;
-    border-color: #50be8f;
+    background-color: #2a41e8;
+    border-color: #040d53;
 }
 
 .page-item.disabled .page-link {
@@ -7070,7 +7073,7 @@ button.bg-light:focus {
 }
 
 .bg-dark {
-    background-color: #299969 !important;
+    background-color: #2a41e8 !important;
 }
 
 a.bg-dark:hover,
@@ -11224,7 +11227,7 @@ body {
 .sb-sidenav-light .sb-sidenav-menu .nav-link:hover,
 .sb-sidenav-light .sb-sidenav-menu .nav-link.active {
     color: #fff;
-    background: #fec10f;
+    background: #2a41e8;
 }
 
 .sb-sidenav-light .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
@@ -11236,17 +11239,21 @@ body {
 }
 
 .card-outline-primary {
-  border-top: 3px solid #50be8f;
+    border-top: 3px solid #50be8f;
 }
+
 .card-outline-info {
-  border-top: 3px solid #fec10f;
+    border-top: 3px solid #fec10f;
 }
+
 .card-outline-danger {
-  border-top: 3px solid #d55662;
+    border-top: 3px solid #d55662;
 }
+
 .card-outline-warning {
-  border-top: 3px solid #ed1574;
+    border-top: 3px solid #ed1574;
 }
+
 .card-outline-default {
-  border-top: 3px solid #000;
+    border-top: 3px solid #000;
 }
