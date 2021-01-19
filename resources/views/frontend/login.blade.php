@@ -87,8 +87,6 @@ Login
 
     </div>
 </div>
-
-
 @endsection
 
 @section('titlebar')

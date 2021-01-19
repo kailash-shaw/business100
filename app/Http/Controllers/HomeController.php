@@ -28,9 +28,7 @@ class HomeController extends Controller
 
     public function blogDetail(Request $request, $id)
     {
-
         $tagList = Tag::get()->toArray();
-
         $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
         return view('frontend.blog_detail', compact('tagList', 'blogDetail'));
     }
@@ -43,17 +41,17 @@ class HomeController extends Controller
 
         $jobPagination = Job::with(['employmentType', 'contractType'])->orderBy('id', 'desc')->paginate(8);
 
-        // dd($employmentType, $contractType, $jobPagination);
-
         return view('frontend.job_list', compact('tagList', 'employmentType', 'contractType', 'jobPagination', 'categoryList'));
     }
 
     public function jobDetail(Request $request, $id)
     {
-
-        // $tagList = Tag::get()->toArray();
-
         $jobDetail = Job::with(['employmentType', 'contractType'])->findOrFail($id);
         return view('frontend.job_detail', compact('jobDetail'));
+    }
+
+    public function contactUs(Request $request)
+    {
+        return view('frontend.contact_us');
     }
 }

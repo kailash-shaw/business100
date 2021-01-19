@@ -10,15 +10,19 @@
       <nav id="navigation">
           <ul id="responsive">
 
-              <li><a href="{{url('frontend_assets')}}/#" class="current">Home</a>
+              <li><a href="{{url('/')}}" class="current">Home</a>
 
               </li>
 
-              <li><a href="{{url('frontend_assets')}}/#">Find Jobs</a>
+              <li><a href="{{url('job-list')}}">Find Jobs</a>
 
               </li>
 
-              <li><a href="{{url('frontend_assets')}}/#">Save Jobs</a>
+              <li><a href="{{url('blog-list')}}">Blog</a>
+
+              </li>
+
+              <li><a href="{{url('/')}}">Save Jobs</a>
 
               </li>
 

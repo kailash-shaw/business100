@@ -222,17 +222,77 @@
          </div>
 
      </div>
-     @endif
+     @else
+     <div class="header-widget">
 
-     <!-- User Menu / End -->
+         <!-- Messages -->
+         <div class="header-notifications user-menu">
+             <div class="header-notifications-trigger">
+                 <a href="{{url('login')}}"">
+                     <div class=" user-avatar status-online"><img
+                         src="{{url('frontend_assets')}}/images/user-avatar-small-01.jpg" alt="">
+             </div>
+             </a>
+         </div>
 
-     <!-- Mobile Navigation Button -->
-     <span class="mmenu-trigger">
-         <button class="hamburger hamburger--collapse" type="button">
-             <span class="hamburger-box">
-                 <span class="hamburger-inner"></span>
+         <!-- Dropdown -->
+         <div class="header-notifications-dropdown">
+
+             <!-- User Status -->
+             {{-- <div class="user-status">
+
+                     <!-- User Name / Avatar -->
+                     <div class="user-details">
+                         <div class="user-avatar status-online"><img
+                                 src="{{url('frontend_assets')}}/images/user-avatar-small-01.jpg" alt=""></div>
+         <div class="user-name">
+             {{Auth::user()->first_name}} {{Auth::user()->last_name}}
+             <span>
+                 {{Auth::user()->hasRole('freelancer')?'Freelancer':'Employer'}}
              </span>
-         </button>
-     </span>
+         </div>
+     </div>
+
+     <!-- User Status Switcher -->
+     <div class="status-switch" id="snackbar-user-status">
+         <label class="user-online current-status">Online</label>
+         <label class="user-invisible">Invisible</label>
+         <!-- Status Indicator -->
+         <span class="status-indicator" aria-hidden="true"></span>
+     </div>
+ </div> --}}
+
+ <ul class="user-menu-small-nav">
+
+     <li>
+         <a href="{{route('login')}}">
+             <i class="icon-material-outline-dashboard"></i>
+             Login
+         </a>
+     </li>
+     <li>
+         <a href="{{route('register')}}">
+             <i class="icon-material-outline-settings"></i>
+             Register
+         </a>
+     </li>
+ </ul>
+
+ </div>
+ </div>
+
+ </div>
+ @endif
+
+ <!-- User Menu / End -->
+
+ <!-- Mobile Navigation Button -->
+ <span class="mmenu-trigger">
+     <button class="hamburger hamburger--collapse" type="button">
+         <span class="hamburger-box">
+             <span class="hamburger-inner"></span>
+         </span>
+     </button>
+ </span>
 
  </div>

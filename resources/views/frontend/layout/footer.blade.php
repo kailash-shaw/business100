@@ -73,7 +73,7 @@
                      <div class="footer-links">
                          <h3>For Candidates</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Browse Jobs</span></a></li>
+                             <li><a href="{{url('frontend_assets')}}/job-list"><span>Browse Jobs</span></a></li>
                              <li><a href="{{url('frontend_assets')}}/#"><span>My jobs</span></a></li>
                              <li><a href="{{url('frontend_assets')}}/#"><span>Job Alerts</span></a></li>
 
@@ -98,7 +98,7 @@
                      <div class="footer-links">
                          <h3>Helpful Links</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Contact</span></a></li>
+                             <li><a href="{{url('frontend_assets')}}/contact"><span>Contact</span></a></li>
                              <li><a href="{{url('frontend_assets')}}/#"><span>Privacy Policy</span></a></li>
                              <li><a href="{{url('frontend_assets')}}/#"><span>Terms of Use</span></a></li>
                          </ul>
@@ -110,8 +110,8 @@
                      <div class="footer-links">
                          <h3>Account</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Log In</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Register</span></a></li>
+                             <li><a href="{{url('frontend_assets')}}/login"><span>Log In</span></a></li>
+                             <li><a href="{{url('frontend_assets')}}/register"><span>Register</span></a></li>
                              <li><a href="{{url('frontend_assets')}}/#"><span>My Account</span></a></li>
                          </ul>
                      </div>
