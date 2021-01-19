@@ -73,9 +73,9 @@
                      <div class="footer-links">
                          <h3>For Candidates</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/job-list"><span>Browse Jobs</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>My jobs</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Job Alerts</span></a></li>
+                             <li><a href="{{url('job-list')}}"><span>Browse Jobs</span></a></li>
+                             <li><a href="{{url('/')}}/#"><span>My jobs</span></a></li>
+                             <li><a href="{{url('/')}}/#"><span>Job Alerts</span></a></li>
 
                          </ul>
                      </div>
@@ -86,9 +86,9 @@
                      <div class="footer-links">
                          <h3>For Employers</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Browse Candidates</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Post a Job</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>My Bookmarks</span></a></li>
+                             <li><a href="{{url('/')}}"><span>Browse Candidates</span></a></li>
+                             <li><a href="{{url('/')}}"><span>Post a Job</span></a></li>
+                             <li><a href="{{url('/')}}"><span>My Bookmarks</span></a></li>
                          </ul>
                      </div>
                  </div>
@@ -98,9 +98,9 @@
                      <div class="footer-links">
                          <h3>Helpful Links</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/contact"><span>Contact</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Privacy Policy</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>Terms of Use</span></a></li>
+                             <li><a href="{{url('contact')}}"><span>Contact</span></a></li>
+                             <li><a href="{{url('/')}}"><span>Privacy Policy</span></a></li>
+                             <li><a href="{{url('/')}}"><span>Terms of Use</span></a></li>
                          </ul>
                      </div>
                  </div>
@@ -110,9 +110,9 @@
                      <div class="footer-links">
                          <h3>Account</h3>
                          <ul>
-                             <li><a href="{{url('frontend_assets')}}/login"><span>Log In</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/register"><span>Register</span></a></li>
-                             <li><a href="{{url('frontend_assets')}}/#"><span>My Account</span></a></li>
+                             <li><a href="{{url('login')}}"><span>Log In</span></a></li>
+                             <li><a href="{{url('register')}}"><span>Register</span></a></li>
+                             <li><a href="{{url('/')}}"><span>My Account</span></a></li>
                          </ul>
                      </div>
                  </div>

@@ -54,4 +54,9 @@ class HomeController extends Controller
     {
         return view('frontend.contact_us');
     }
+    public function contactPost(Request $request)
+    {
+        dd($request->all());
+        return view('frontend.contact_us');
+    }
 }

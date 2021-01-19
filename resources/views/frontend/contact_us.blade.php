@@ -82,7 +82,9 @@ Contact Us
             <section id="contact" class="margin-bottom-60">
                 <h3 class="headline margin-top-15 margin-bottom-35">Any questions? Feel free to contact us!</h3>
 
-                <form method="post" name="contactform" id="contactform" autocomplete="on">
+                <form method="post" action="{{route('contactPost')}}" name="contactform" id="contactform"
+                    autocomplete="on">
+                    @csrf
                     <div class="row">
                         <div class="col-md-6">
                             <div class="input-with-icon-left">

@@ -14,6 +14,7 @@ Route::get('blog-detail/{id}', 'HomeController@blogDetail');
 Route::get('job-list', 'HomeController@jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
 Route::get('contact', 'HomeController@contactUs');
+Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
 
 
 /***:- Admin section -:***/
