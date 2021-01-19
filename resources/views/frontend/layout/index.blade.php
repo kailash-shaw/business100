@@ -17,6 +17,10 @@
 @endpush
 
 
+@section('introBanner')
+
+@endsection
+
 @section('titlebar')
 
 @endsection
