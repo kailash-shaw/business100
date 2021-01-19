@@ -79,12 +79,17 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     FAQ Manager
                 </a>
+
                 <a class="nav-link {{ mainMenuActive('admin/content-manager') }}"
                     href="{{route('admin.content-manager.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-file"></i></div>
                     Content Manager
                 </a>
 
+                <a class="nav-link {{ mainMenuActive('admin/contact') }}" href="{{route('admin.contact.index')}}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
+                    Contact Form list
+                </a>
             </div>
         </div>
         {{-- <div class="sb-sidenav-footer">

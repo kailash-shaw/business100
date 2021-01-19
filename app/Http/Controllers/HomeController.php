@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Blog;
 use App\Category;
+use App\Contact;
 use App\ContractType;
 use App\EmploymentType;
 use App\Job;
@@ -21,16 +22,18 @@ class HomeController extends Controller
     {
         $tagList = Tag::get()->toArray();
         $featuredPost = Blog::with(['getCategory', 'getTags'])->where('featured_post', 1)->orderBy('blog_date', 'desc')->limit(6)->get()->toArray();
+        $trendingdPost = Blog::with(['getCategory', 'getTags'])->where('trending_post', 1)->orderBy('blog_date', 'desc')->limit(3)->get()->toArray();
         $blogPagination = Blog::with(['getCategory', 'getTags'])->orderBy('blog_date', 'desc')->paginate(4);
 
-        return view('frontend.blog_list', compact('tagList', 'featuredPost', 'blogPagination'));
+        return view('frontend.blog_list', compact('tagList', 'featuredPost', 'trendingdPost', 'blogPagination'));
     }
 
     public function blogDetail(Request $request, $id)
     {
         $tagList = Tag::get()->toArray();
         $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
-        return view('frontend.blog_detail', compact('tagList', 'blogDetail'));
+        $trendingdPost = Blog::with(['getCategory', 'getTags'])->where('trending_post', 1)->orderBy('blog_date', 'desc')->limit(3)->get()->toArray();
+        return view('frontend.blog_detail', compact('tagList', 'trendingdPost', 'blogDetail'));
     }
     public function jobList(Request $request)
     {
@@ -56,7 +59,9 @@ class HomeController extends Controller
     }
     public function contactPost(Request $request)
     {
-        dd($request->all());
-        return view('frontend.contact_us');
+        $form_inputs = $request->except('_token', '_method');
+        Contact::create($form_inputs);
+        $request->session()->flash('contact_us', 'Thank you for given your feedback. We will contact you soon.');
+        return back();
     }
 }

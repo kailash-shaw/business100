@@ -48,7 +48,7 @@ Profile
                     </label>
                     <div class="col-md-4">
                         {!! Form::text('name', null, ['class' => 'form-control
-                        m-b-5','placeholder'=>'','required'=>true,'maxlength'=>'255'])
+                        m-b-5','placeholder'=>'','required'=>true,'maxlength'=>'191'])
                         !!}
 
                         @if($errors->has('name'))
@@ -69,7 +69,7 @@ Profile
                     </label>
                     <div class="col-md-4">
                         {!! Form::text('email', null, ['class' => 'form-control
-                        m-b-5','placeholder'=>'','required'=>true,'maxlength'=>'255']) !!}
+                        m-b-5','placeholder'=>'','required'=>true,'maxlength'=>'191']) !!}
 
                         @if($errors->has('email'))
                         <p>
@@ -89,7 +89,7 @@ Profile
                     <div class="col-md-4">
                         {!! Form::text('phone_number', null,
                         ['class' => 'form-control m-b-5',
-                        'placeholder'=>'ex: xxx-xxx-xxxx','id'=>'phone_number','required'=>true,'maxlength'=>'255']) !!}
+                        'placeholder'=>'ex: xxx-xxx-xxxx','id'=>'phone_number','required'=>true,'maxlength'=>'191']) !!}
 
                         <p>
                             @if($errors->has('phone1'))

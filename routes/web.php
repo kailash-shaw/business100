@@ -37,6 +37,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::resource('job', 'JobController');
 
         Route::resource('faq', 'FaqController');
+
+        Route::resource('contact', 'ContactController');
     });
 
     Route::get('/', 'AdminMasterController@loginRedirect');

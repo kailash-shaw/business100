@@ -81,7 +81,10 @@ Contact Us
 
             <section id="contact" class="margin-bottom-60">
                 <h3 class="headline margin-top-15 margin-bottom-35">Any questions? Feel free to contact us!</h3>
+                @if (Session::has('contact_us'))
 
+                <p>{{Session::get('contact_us')}}</p>
+                @endif
                 <form method="post" action="{{route('contactPost')}}" name="contactform" id="contactform"
                     autocomplete="on">
                     @csrf

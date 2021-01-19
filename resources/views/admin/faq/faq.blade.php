@@ -63,7 +63,7 @@ FAQ Manager
                 </label>
                 <div class="col-md-10">
                     {!! Form::text('title', null, ['class' => 'form-control
-                    m-b-5','placeholder'=>'title','required'=>true,'maxlength'=>'255']) !!}
+                    m-b-5','placeholder'=>'title','required'=>true,'maxlength'=>'191']) !!}
 
                     <p>
                         @if($errors->has('title'))

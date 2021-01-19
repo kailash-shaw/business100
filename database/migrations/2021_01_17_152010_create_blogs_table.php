@@ -21,6 +21,7 @@ class CreateBlogsTable extends Migration
             $table->text('blog_desc')->nullable();
             $table->string('blog_img', 100)->nullable();
             $table->boolean('featured_post')->default(false);
+            $table->boolean('trending_post')->default(false);
             $table->integer('comment_no')->nullable();
             $table->boolean('status')->default(false);
             $table->timestamps();

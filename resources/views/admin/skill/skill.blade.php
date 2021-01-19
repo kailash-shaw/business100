@@ -65,7 +65,7 @@ Skill Manager
                 </label>
                 <div class="col-md-4">
                     {!! Form::text('skill_name', null, ['class' => 'form-control
-                    m-b-5','placeholder'=>'name','required'=>true,'maxlength'=>'255']) !!}
+                    m-b-5','placeholder'=>'name','required'=>true,'maxlength'=>'191']) !!}
 
                     @if($errors->has('skill_name'))
                     <p>

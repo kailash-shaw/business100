@@ -159,37 +159,23 @@ Blog List
                         <h3>Trending Posts</h3>
                         <ul class="widget-tabs">
 
+
+                            @forelse ($trendingdPost as $item)
                             <!-- Post #1 -->
                             <li>
-                                <a href="pages-blog-post.html" class="widget-content active">
-                                    <img src="images/blog-02a.jpg" alt="">
+                                <a href="{{url('blog-detail',$item['id'])}}" class="widget-content active">
+                                    <img src="{{is_null($item['blog_img']) ? url('frontend_assets/images/blog-02a.jpg') : url('uploads/blog/original', $item['blog_img'])}}"
+                                        alt="">
                                     <div class="widget-text">
-                                        <h5>How to "Woo" a Recruiter and Land Your Dream Job</h5>
-                                        <span>29 June 2018</span>
+                                        <h5>{{ $item['blog_name']}}</h5>
+                                        <span>{{ $item['blog_date']}}</span>
                                     </div>
                                 </a>
                             </li>
+                            @empty
+                            -
+                            @endforelse
 
-                            <!-- Post #2 -->
-                            <li>
-                                <a href="pages-blog-post.html" class="widget-content">
-                                    <img src="images/blog-07a.jpg" alt="">
-                                    <div class="widget-text">
-                                        <h5>What It Really Takes to Make $100k Before You Turn 30</h5>
-                                        <span>3 June 2018</span>
-                                    </div>
-                                </a>
-                            </li>
-                            <!-- Post #3 -->
-                            <li>
-                                <a href="pages-blog-post.html" class="widget-content">
-                                    <img src="images/blog-04a.jpg" alt="">
-                                    <div class="widget-text">
-                                        <h5>5 Myths That Prevent Job Seekers from Overcoming Failure</h5>
-                                        <span>5 June 2018</span>
-                                    </div>
-                                </a>
-                            </li>
                         </ul>
 
                     </div>

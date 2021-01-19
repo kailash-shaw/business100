@@ -30,12 +30,12 @@ class BlogController extends Controller
                 ->leftJoin('categories as cat', 'cat.id', '=', 'blog.cat_id')
                 ->where('blog.status', '!=', '2')
                 ->select([
-                    'blog.id', 'blog.blog_name', 'blog.blog_date', 'blog.featured_post', 'blog.comment_no', 'blog.status', 'cat.category_name'
+                    'blog.id', 'blog.blog_name', 'blog.blog_date', 'blog.featured_post', 'blog.trending_post', 'blog.comment_no', 'blog.status', 'cat.category_name'
                 ]);
             $order = $request->input('order');
 
             if (is_null($order)) {
-                $data->orderByRaw('case when blog.blog_name is null then 1 else 0 end, blog.id desc, blog.blog_name asc');
+                $data->orderByRaw('blog.id desc');
             }
 
             //->get()->toArray();
@@ -62,8 +62,15 @@ class BlogController extends Controller
                 })
                 /*:- edit column -:*/
                 ->editColumn('featured_post', function ($data) {
-                    $status = $data->status == '1' ? 'Yes' : 'No';
-                    $status_color = $data->status == '1' ? 'text-center text-success' : 'text-center text-danger';
+                    $status = $data->featured_post == '1' ? 'Yes' : 'No';
+                    $status_color = $data->featured_post == '1' ? 'text-center text-success' : 'text-center text-danger';
+
+                    return  ' <p class="' . $status_color . '">' . $status . '</p>';
+                })
+                /*:- edit column -:*/
+                ->editColumn('trending_post', function ($data) {
+                    $status = $data->trending_post == '1' ? 'Yes' : 'No';
+                    $status_color = $data->trending_post == '1' ? 'text-center text-success' : 'text-center text-danger';
 
                     return  ' <p class="' . $status_color . '">' . $status . '</p>';
                 })
@@ -81,7 +88,7 @@ class BlogController extends Controller
 
                     return ' <p class="text-nowrap">' . $data->blog_date . '</p>';
                 })
-                ->rawColumns(['action', 'status', 'category_name', 'featured_post'])
+                ->rawColumns(['action', 'status', 'category_name', 'featured_post', 'trending_post'])
 
                 /*:- add new html column -:*/
                 ->filterColumn('status', function ($query, $keyword) {

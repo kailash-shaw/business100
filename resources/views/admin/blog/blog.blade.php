@@ -62,7 +62,7 @@ Blog Manager
                             title="Field is required.">*</i>
 
                     </label>
-                    <div class="col-md-4">
+                    <div class="col-md-10">
                         {!! Form::text('blog_name', null, ['class' => 'form-control
                         m-b-5','placeholder'=>'name','required'=>true,'maxlength'=>'190']) !!}
 
@@ -75,6 +75,8 @@ Blog Manager
                         @endif
                     </div>
 
+                </div>
+                <div class="form-group row m-b-15">
                     <label class="col-md-2 col-form-label">Featured Post :</label>
                     <div class="col-md-4">
                         <div class="radio radio-css is-valid radio-inline">
@@ -90,6 +92,27 @@ Blog Manager
                         <p>
                             <small class="f-s-12 text-danger">
                                 {{$errors->first('featured_post')}}
+                            </small>
+                        </p>
+                        @endif
+
+                    </div>
+
+                    <label class="col-md-2 col-form-label">Trending Post :</label>
+                    <div class="col-md-4">
+                        <div class="radio radio-css is-valid radio-inline">
+                            {!! Form::radio('trending_post', '1', null,['id'=>'yes']); !!}
+                            <label for="active" class="mr-2">Yes</label>
+
+                            {!! Form::radio('trending_post', '0', true,['id'=>'no']); !!}
+                            <label for="inactive">No</label>
+
+                        </div>
+
+                        @if($errors->has('trending_post'))
+                        <p>
+                            <small class="f-s-12 text-danger">
+                                {{$errors->first('trending_post')}}
                             </small>
                         </p>
                         @endif

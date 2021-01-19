@@ -40,6 +40,7 @@ Blog Manager
                         <th class="text-nowrap">Category Name</th>
                         <th class="text-nowrap">Blog Name</th>
                         <th class="text-nowrap">Featured Post</th>
+                        <th class="text-nowrap">Trending Post</th>
                         <th width="70px" class="text-nowrap dt-action ">Comment No.</th>
                         <th width="70px" class="text-nowrap dt-status text-center">Status</th>
                         <th width="80px" class="text-nowrap dt-action text-center">Action</th>
@@ -108,6 +109,10 @@ Blog Manager
                 {
                     data: 'featured_post',
                     name: 'blog.featured_post'
+                },
+                {
+                    data: 'trending_post',
+                    name: 'blog.trending_post'
                 },
                 {
                     data: 'comment_no',
