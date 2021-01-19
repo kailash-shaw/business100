@@ -185,7 +185,7 @@ Blog Detail
 
 
             <!-- Comments -->
-            <div class="row">
+            {{-- <div class="row">
                 <div class="col-xl-12">
                     <section class="comments">
                         <h3 class="margin-top-45 margin-bottom-0">Comments <span class="comments-amount">(5)</span></h3>
@@ -262,12 +262,12 @@ Blog Detail
 
                     </section>
                 </div>
-            </div>
+            </div> --}}
             <!-- Comments / End -->
 
 
             <!-- Leava a Comment -->
-            <div class="row">
+            {{-- <div class="row">
                 <div class="col-xl-12">
 
                     <h3 class="margin-top-35 margin-bottom-30">Add Comment</h3>
@@ -300,7 +300,7 @@ Blog Detail
                         form="add-comment">Add Comment <i class="icon-material-outline-arrow-right-alt"></i></button>
 
                 </div>
-            </div>
+            </div> --}}
             <!-- Leava a Comment / End -->
 
         </div>
