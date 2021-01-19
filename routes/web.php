@@ -83,6 +83,19 @@ Route::group(['prefix' => 'employer', 'as' => 'employer.'], function () {
 
 
 
+
+Route::get('mail_testing', function () {
+    $msg = "First line of text\nSecond line of text";
+    $msg = wordwrap($msg, 70);
+    //mail("testing55@yopmail.com", "My subject", $msg);
+    $mail_testing = \Illuminate\Support\Facades\Mail::raw('This is mail testing', function ($m) {
+        $m->from('karmickphp61@gmail.com', 'testing_to');
+        $m->to('b100@yopmail.com', 'testing_from');
+    });
+    pr(111);
+});
+
+
 Route::get('/create_user', function () {
 
     // $user = \App\User::create([
