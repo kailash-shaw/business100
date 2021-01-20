@@ -2,8 +2,7 @@
 
       <!-- Logo -->
       <div id="logo">
-          <a href="{{url('frontend_assets')}}/index.html"><img src="{{url('frontend_assets')}}/images/logo.png"
-                  alt=""></a>
+          <a href="{{url('/')}}"><img src="{{url('frontend_assets')}}/images/logo.png" alt=""></a>
       </div>
 
       <!-- Main Navigation -->
