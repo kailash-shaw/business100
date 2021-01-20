@@ -72,30 +72,7 @@ Blog Detail
                             class="blog-post-info">{{is_null($blogDetail->comment_no)?0:$blogDetail->comment_no}}
                             Comments</a>
                     </div>
-                    <p>{!! html_entity_decode($blogDetail->blog_desc) !!}</p>
-                    {{-- <p>Nam nisl lacus, dignissim ac tristique ut, scelerisque eu massa. Vestibulum ligula nunc, rutrum
-                        in malesuada vitae, tempus sed augue. Curabitur quis lectus quis augue dapibus facilisis.
-                        Vivamus tincidunt orci est, in vehicula nisi eleifend ut. Vestibulum sagittis varius orci vitae.
-                    </p>
-
-                    <blockquote class="margin-top-20 margin-bottom-20">
-                        Mauris aliquet ultricies ante, non faucibus ante gravida sed. Sed ultrices pellentesque purus,
-                        vulputate volutpat ipsum hendrerit sed neque sed sapien rutrum.
-                    </blockquote>
-
-                    <p>In ut odio libero, at vulputate urna. Nulla tristique mi a massa convallis cursus. Nulla eu mi
-                        magna. Etiam suscipit commodo gravida. Cras suscipit, quam vitae adipiscing faucibus, risus nibh
-                        laoreet odio, a porttitor metus eros ut enim. Morbi augue velit, tempus mattis dignissim nec,
-                        porta sed risus. Donec eget magna eu lorem tristique pellentesque eget eu dui. Fusce lacinia
-                        tempor malesuada. Ut lacus sapien, placerat a ornare nec, elementum sit amet felis. Maecenas
-                        pretium lorem hendrerit eros sagittis fermentum.</p>
-
-                    <p>Phasellus enim magna, varius et commodo ut, ultricies vitae velit. Ut nulla tellus, eleifend
-                        euismod pellentesque vel, sagittis vel justo. In libero urna, venenatis sit amet ornare non,
-                        suscipit nec risus. Sed consequat justo non mauris pretium at tempor justo sodales. Quisque
-                        tincidunt laoreet malesuada. Cum sociis natoque penatibus et magnis dis parturient montes,
-                        nascetur ridiculus mus. Integer vitae ante enim. Fusce sed elit est. Suspendisse sit amet mauris
-                        in quam pretium faucibus et aliquam odio. </p> --}}
+                    {!! html_entity_decode($blogDetail->blog_desc) !!}
 
                     <!-- Share Buttons -->
                     <div class="share-buttons margin-top-25">
@@ -122,15 +99,15 @@ Blog Detail
             <!-- Blog Nav -->
             <ul id="posts-nav" class="margin-top-0 margin-bottom-40">
                 <li class="next-post">
-                    <a href="#">
+                    <a href="{{count(($jobNext))>0?url('blog-detail',$jobNext[0]->id):'#'}}">
                         <span>Next Post</span>
-                        <strong>16 Ridiculously Easy Ways to Find & Keep a Remote Job</strong>
+                        <strong>{{count(($jobNext))>0?$jobNext[0]->blog_name:'-'}}</strong>
                     </a>
                 </li>
                 <li class="prev-post">
-                    <a href="#">
+                    <a href="{{count(($jobPrev))>0?url('blog-detail',$jobPrev[0]->id):'#'}}">
                         <span>Previous Post</span>
-                        <strong>11 Tips to Help You Get New Clients Through Cold Calling</strong>
+                        <strong>{{count(($jobPrev))>0?$jobPrev[0]->blog_name:'-'}}</strong>
                     </a>
                 </li>
             </ul>
@@ -143,156 +120,112 @@ Blog Detail
                     <h3 class="margin-top-40 margin-bottom-35">Related Posts</h3>
                 </div>
 
+                @forelse ($relatedPost as $item)
+
                 <!-- Blog Post Item -->
                 <div class="col-xl-6">
-                    <a href="pages-blog-post.html" class="blog-compact-item-container">
+                    <a href="{{url('blog-detail', $item->id)}}" class="blog-compact-item-container">
                         <div class="blog-compact-item">
-                            <img src="images/blog-02a.jpg" alt="">
-                            <span class="blog-item-tag">Recruiting</span>
+                            <img src="{{is_null($blogDetail->blog_img) ? url('frontend_assets/images/blog-02a.jpg') : url('uploads/blog/original', $blogDetail->blog_img)}}"
+                                alt="">
+                            <span class="blog-item-tag">{{ $item->category_name}}</span>
                             <div class="blog-compact-item-content">
                                 <ul class="blog-post-tags">
-                                    <li>29 June 2018</li>
+                                    <li>{{ $item->blog_date}}</li>
                                 </ul>
-                                <h3>How to "Woo" a Recruiter and Land Your Dream Job</h3>
-                                <p>Appropriately empower dynamic leadership skills after business portals. Globally
-                                    myocardinate interactive.</p>
+                                <h3>{{$item->blog_name}}</h3>
+                                <p>{!! html_entity_decode($item->blog_desc) !!}</p>
                             </div>
                         </div>
                     </a>
                 </div>
                 <!-- Blog post Item / End -->
 
-                <!-- Blog Post Item -->
-                <div class="col-xl-6">
-                    <a href="pages-blog-post.html" class="blog-compact-item-container">
-                        <div class="blog-compact-item">
-                            <img src="images/blog-03a.jpg" alt="">
-                            <span class="blog-item-tag">Marketing</span>
-                            <div class="blog-compact-item-content">
-                                <ul class="blog-post-tags">
-                                    <li>10 June 2018</li>
-                                </ul>
-                                <h3>11 Tips to Help You Get New Clients Through Cold Calling</h3>
-                                <p>Compellingly embrace empowered e-business after user friendly intellectual capital.
-                                    Interactively front-end.</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <!-- Blog post Item / End -->
+                @empty
+                No related post found
+                @endforelse
             </div>
             <!-- Related Posts / End -->
 
 
             <!-- Comments -->
-            {{-- <div class="row">
+            <div class="row">
                 <div class="col-xl-12">
                     <section class="comments">
-                        <h3 class="margin-top-45 margin-bottom-0">Comments <span class="comments-amount">(5)</span></h3>
-
+                        <h3 class="margin-top-45 margin-bottom-0">Comments <span
+                                class="comments-amount">({{count($comments)}})</span></h3>
+                        @if (Session::has('coment_msg'))
+                        <h4 class="margin-top-35 margin-bottom-30">{{Session::get('coment_msg')}}</h4>
+                        @endif
                         <ul>
+
+                            @forelse ($comments as $item)
                             <li>
-                                <div class="avatar"><img src="images/user-avatar-placeholder.png" alt=""></div>
+                                <div class="avatar"><img
+                                        src="{{url('frontend_assets')}}/images/user-avatar-placeholder.png" alt="">
+                                </div>
                                 <div class="comment-content">
                                     <div class="arrow-comment"></div>
-                                    <div class="comment-by">Kathy Brown<span class="date">12th, June 2018</span>
-                                        <a href="#" class="reply"><i class="fa fa-reply"></i> Reply</a>
+                                    <div class="comment-by">{{$item->user->first_name}}
+                                        {{$item->user->last_name}}<span class="date">{{$item->comment_date}}</span>
+                                        <a onclick="addComment(this);" data-comment_id="{{$item->id}}"
+                                            data-blog_id="{{$item->blog_id}}" class="reply"><i class="fa fa-reply"></i>
+                                            Reply</a>
                                     </div>
-                                    <p>Morbi velit eros, sagittis in facilisis non, rhoncus et erat. Nam posuere
-                                        tristique sem, eu ultricies tortor imperdiet vitae. Curabitur lacinia neque non
-                                        metus</p>
+                                    <p>{{$item->comment_txt}}.</p>
                                 </div>
-
-                                <ul>
-                                    <li>
-                                        <div class="avatar"><img src="images/user-avatar-placeholder.png" alt=""></div>
-                                        <div class="comment-content">
-                                            <div class="arrow-comment"></div>
-                                            <div class="comment-by">Tom Smith<span class="date">12th, June 2018</span>
-                                                <a href="#" class="reply"><i class="fa fa-reply"></i> Reply</a>
-                                            </div>
-                                            <p>Rrhoncus et erat. Nam posuere tristique sem, eu ultricies tortor
-                                                imperdiet vitae. Curabitur lacinia neque.</p>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="avatar"><img src="images/user-avatar-placeholder.png" alt=""></div>
-                                        <div class="comment-content">
-                                            <div class="arrow-comment"></div>
-                                            <div class="comment-by">Kathy Brown<span class="date">12th, June 2018</span>
-                                                <a href="#" class="reply"><i class="fa fa-reply"></i> Reply</a>
-                                            </div>
-                                            <p>Nam posuere tristique sem, eu ultricies tortor.</p>
-                                        </div>
-
-                                        <ul>
-                                            <li>
-                                                <div class="avatar"><img src="images/user-avatar-placeholder.png"
-                                                        alt=""></div>
-                                                <div class="comment-content">
-                                                    <div class="arrow-comment"></div>
-                                                    <div class="comment-by">John Doe<span class="date">12th, June
-                                                            2018</span>
-                                                        <a href="#" class="reply"><i class="fa fa-reply"></i> Reply</a>
-                                                    </div>
-                                                    <p>Great template!</p>
-                                                </div>
-                                            </li>
-                                        </ul>
-
-                                    </li>
-                                </ul>
+                                @foreach ($item->childrenRecursive as $childComment)
+                                @include('frontend.child_comments', ['child_comment' => $childComment])
+                                @endforeach
 
                             </li>
+                            @empty
+                            No Comment
+                            @endforelse
 
-                            <li>
-                                <div class="avatar"><img src="images/user-avatar-placeholder.png" alt=""> </div>
-                                <div class="comment-content">
-                                    <div class="arrow-comment"></div>
-                                    <div class="comment-by">John Doe<span class="date">15th, May 2015</span>
-                                        <a href="#" class="reply"><i class="fa fa-reply"></i> Reply</a>
-                                    </div>
-                                    <p>Commodo est luctus eget. Proin in nunc laoreet justo volutpat blandit enim. Sem
-                                        felis, ullamcorper vel aliquam non, varius eget justo. Duis quis nunc tellus
-                                        sollicitudin mauris.</p>
-                                </div>
-
-                            </li>
                         </ul>
-
                     </section>
                 </div>
-            </div> --}}
+            </div>
             <!-- Comments / End -->
 
 
             <!-- Leava a Comment -->
-            {{-- <div class="row">
+            <div class="row" id="add_comment"
+                style={{count($comments)>0 &&  $errors->count()==0?"display:none;":"display:block;"}}">
                 <div class="col-xl-12">
 
                     <h3 class="margin-top-35 margin-bottom-30">Add Comment</h3>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
 
                     <!-- Form -->
-                    <form method="post" id="add-comment">
-
+                    <form method="post" id="add-comment" action="{{url('blog-comment-post',$blogDetail->id)}}">
+                        @csrf
+                        <input type="hidden" name="comment_id" id="comment_id" value="{{count($comments)>0?"":"0" }}">
                         <div class="row">
                             <div class="col-xl-6">
                                 <div class="input-with-icon-left no-border">
                                     <i class="icon-material-outline-account-circle"></i>
                                     <input type="text" class="input-text" name="commentname" id="namecomment"
-                                        placeholder="Name" required />
+                                        placeholder="Name" required
+                                        value="{{Auth::check()?Auth::user()->first_name:''}}" />
                                 </div>
                             </div>
                             <div class="col-xl-6">
                                 <div class="input-with-icon-left no-border">
                                     <i class="icon-material-baseline-mail-outline"></i>
                                     <input type="text" class="input-text" name="emailaddress" id="emailaddress"
-                                        placeholder="Email Address" required />
+                                        placeholder="Email Address" required
+                                        value="{{Auth::check()?Auth::user()->email:''}}" />
                                 </div>
                             </div>
                         </div>
 
-                        <textarea name="comment-content" cols="30" rows="5" placeholder="Comment"></textarea>
+                        <textarea name="comment_txt" cols="30" rows="5" placeholder="Comment"></textarea>
                     </form>
 
                     <!-- Button -->
@@ -300,7 +233,7 @@ Blog Detail
                         form="add-comment">Add Comment <i class="icon-material-outline-arrow-right-alt"></i></button>
 
                 </div>
-            </div> --}}
+            </div>
             <!-- Leava a Comment / End -->
 
         </div>
@@ -408,6 +341,13 @@ Blog Detail
     function redirect(url) {
         var url = `${url}`;
         window.location.href = url;
+    }
+
+
+    function addComment(comment) {
+        $('#add_comment').css("display", "block");
+        var comment_id = $(comment).data('comment_id');
+        $('#comment_id').val(comment_id);
     }
 
 </script>

@@ -230,7 +230,7 @@
              <div class="header-notifications-trigger">
                  <a href="{{url('login')}}"">
                      <div class=" user-avatar status-online"><img
-                         src="{{url('frontend_assets')}}/images/user-avatar-small-01.jpg" alt="">
+                         src="{{url('frontend_assets')}}/images/user-avatar-placeholder.png" alt="">
              </div>
              </a>
          </div>

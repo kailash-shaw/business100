@@ -31,9 +31,9 @@ class KeywordController extends Controller
                 /*:- add new column -:*/
                 ->addColumn('action', function ($data) {
                     $action_buttion = '<div class="text-nowrap btn-action text-center"><a data-toggle="tooltip" data-placement="top"
-                            title="Edit" href="' . route('admin.keyword.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default"><i class="fa fa-edit "></i></a> '
+                            title="Edit" href="' . route('admin.keyword.edit', encodeC($data->id)) . '" class="btn btn-xs btn-default text-primary"><i class="fa fa-edit "></i></a> '
                         . ' <a data-toggle="tooltip" data-placement="top"
-                            title="Delete" data-href="' . route('admin.keyword.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-defailt" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
+                            title="Delete" data-href="' . route('admin.keyword.destroy', encodeC($data->id)) . '" class="btn btn-xs btn-default text-danger" href="javascript:;" onclick="destroyCategory(this)" ><i class="fa fa-trash "></i></a></div>';
 
                     return $action_buttion;
                 })

@@ -4,12 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Blog;
 use App\Category;
+use App\Comment;
 use App\Contact;
 use App\ContractType;
 use App\EmploymentType;
 use App\Job;
 use App\Tag;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
+use DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -30,11 +35,69 @@ class HomeController extends Controller
 
     public function blogDetail(Request $request, $id)
     {
-        $tagList = Tag::get()->toArray();
         $blogDetail = Blog::with(['getCategory', 'getTags'])->findOrFail($id);
+
+        $tagList = Tag::get()->toArray();
+
         $trendingdPost = Blog::with(['getCategory', 'getTags'])->where('trending_post', 1)->orderBy('blog_date', 'desc')->limit(3)->get()->toArray();
-        return view('frontend.blog_detail', compact('tagList', 'trendingdPost', 'blogDetail'));
+
+        $jobPrev = DB::select(DB::raw('select id, blog_name from blogs where id = (select min(id) from blogs where id < ' . $id . ')
+'));
+        $jobNext = DB::select(DB::raw('select id, blog_name from blogs where id = (select min(id) from blogs where id > ' . $id . ')
+'));
+
+        $relatedPost = DB::table('blogs')
+            ->join('categories', 'categories.id', '=', 'blogs.cat_id')
+            ->where('blogs.blog_name', 'like', '%' . $blogDetail->blog_name . '%')
+            ->orWhere('categories.category_name', 'like', '%' . $blogDetail->getCategory->category_name . '%')
+            ->select('blogs.*', 'categories.category_name')
+            ->get();
+
+        $comments = Comment::with('childrenRecursive', 'user')->where('parent_id', 0)->where('blog_id', $id)->get();
+
+        // dd($comments);
+
+        return view('frontend.blog_detail', compact('blogDetail', 'tagList', 'trendingdPost', 'relatedPost',  'jobPrev', 'jobNext', 'comments'));
     }
+
+    public function blogCommentPost(Request $request, $blog_id)
+    {
+        $this->commentValidation($request);
+        $count_comment = Blog::with(['getComment'])->findOrFail($blog_id);
+
+        if (is_null($count_comment->getComment)) {
+            $parent_comment = 0;
+        } else {
+            $parent_comment = $request->input('comment_id');
+        }
+
+        Comment::create([
+            'blog_id' => $blog_id,
+            'user_id' => Auth::user()->id,
+            'parent_id' =>  $parent_comment,
+            'comment_txt' => $request->input('comment_txt'),
+            'status' => 1,
+            'comment_date' => Carbon::now()
+        ]);
+        $request->session()->flash('coment_msg', 'Your comment added.');
+        return redirect()->route('blogDetail', [$blog_id]);
+    }
+
+    public function commentValidation($request, $id = null)
+    {
+
+        $rules = [
+            'comment_txt' => 'required',
+            'comment_id' => 'required',
+        ];
+        $message = [
+            'comment_txt.required' => 'please enter comment your comment.',
+            'comment_id.required' => 'please provide comment id.'
+        ];
+
+        Validator::make($request->all(), $rules, $message)->validate();
+    }
+
     public function jobList(Request $request)
     {
         $tagList = Tag::get()->toArray();

@@ -10,8 +10,6 @@ class Blog extends Model
 
     public function getCategory()
     {
-        //return $this->belongsToMany('App\ModeratorMaster', 'meeting_rosters', 'moderator_id', 'group_id');
-
         return $this->belongsTo('App\Category', 'cat_id', 'id');
     }
 
@@ -19,5 +17,9 @@ class Blog extends Model
     public function getTags()
     {
         return $this->belongsToMany('App\Tag', 'blog_tags', 'blog_id', 'tag_id');
+    }
+    public function getComment()
+    {
+        return $this->hasMany('App\Comment', 'blog_id', 'id');
     }
 }

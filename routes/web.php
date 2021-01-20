@@ -9,7 +9,8 @@ Route::get('login/{provider}/callback', 'SocialController@Callback');
 Route::get('logout', 'LoginController@logout')->name('logout');
 
 Route::get('blog-list', 'HomeController@blogList');
-Route::get('blog-detail/{id}', 'HomeController@blogDetail');
+Route::get('blog-detail/{id}', 'HomeController@blogDetail')->name('blogDetail');
+Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
 
 Route::get('job-list', 'HomeController@jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
