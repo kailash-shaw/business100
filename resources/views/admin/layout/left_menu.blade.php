@@ -2,12 +2,14 @@
     <nav class="sb-sidenav accordion sb-sidenav-light" id="sidenavAccordion">
         <div class="sb-sidenav-menu">
             <div class="nav">
-                {{-- <div class="sb-sidenav-menu-heading">Core</div> --}}
                 <a class="nav-link {{ mainMenuActive('admin/dashboard') }}" href="{{url('admin')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                     Dashboard
                 </a>
-                <!--  <div class="sb-sidenav-menu-heading">Interface</div>
+
+                {{-- <div class="sb-sidenav-menu-heading">Core</div>
+
+                <div class="sb-sidenav-menu-heading">Interface</div>
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseLayouts"
                     aria-expanded="false" aria-controls="collapseLayouts">
                     <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -47,8 +49,8 @@
                         </div>
                     </nav>
                 </div>
-            -->
 
+ --}}
                 <div class="sb-sidenav-menu-heading">Menu List</div>
 
                 <a class="nav-link {{ mainMenuActive('admin/skill') }}" href="{{route('admin.skill.index')}}">
@@ -63,6 +65,9 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Category Manager
                 </a>
+
+                <div class="sb-sidenav-menu-heading">Menu List</div>
+
                 <a class="nav-link {{ mainMenuActive('admin/tag') }}" href="{{route('admin.tag.index')}}">
                     <div class="sb-nav-link-icon"><i class="fas fa-caret-right"></i></div>
                     Tag Manager

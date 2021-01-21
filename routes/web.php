@@ -17,6 +17,11 @@ Route::get('job-detail/{id}', 'HomeController@jobDetail');
 Route::get('contact', 'HomeController@contactUs');
 Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
 
+Route::get('user-interface', 'HomeController@userInterface')->name('userInterface');
+
+Route::get('user-dashboard', 'HomeController@userDashboard')->name('userDashboard');
+Route::get('user-profile', 'HomeController@userProfile')->name('userProfile');
+
 
 /***:- Admin section -:***/
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {

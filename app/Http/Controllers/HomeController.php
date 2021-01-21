@@ -127,4 +127,16 @@ class HomeController extends Controller
         $request->session()->flash('contact_us', 'Thank you for given your feedback. We will contact you soon.');
         return back();
     }
+    public function userInterface(Request $request)
+    {
+        return view('frontend.user_interface');
+    }
+    public function userProfile(Request $request)
+    {
+        return view('userAdmin.user_profile');
+    }
+    public function userDashboard(Request $request)
+    {
+        return view('userAdmin.user_dashboard');
+    }
 }
