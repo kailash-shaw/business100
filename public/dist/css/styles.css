@@ -187,7 +187,7 @@ a {
 }
 
 a:hover {
-    color: #50be8f;
+    color: #6c757d;
     text-decoration: underline;
 }
 
@@ -7078,6 +7078,13 @@ button.bg-danger:focus {
 
 .bg-light {
     background-color: #f8f9fa !important;
+    -moz-box-shadow: 0 2px 4px 3px #ccc;
+    -webkit-box-shadow: 0 2px 4px 3px #ccc;
+    box-shadow: 0 2px 4px 3px #ccc;
+
+    /* -webkit-box-shadow: 0 8px 6px -6px black;
+    -moz-box-shadow: 0 8px 6px -6px black;
+    box-shadow: 0 8px 6px -6px black; */
 }
 
 a.bg-light:hover,
@@ -11217,7 +11224,11 @@ body {
     color: #212529;
 }
 
-.sb-sidenav-light .sb-sidenav-menu .sb-sidenav-menu-heading {
+.sb-sidenav-menu-heading {
+    color: #2a41e8;
+}
+
+.sb-sidenav-light .sb-sidenav-menu {
     /* color: #464646; */
     color: #707070;
 }

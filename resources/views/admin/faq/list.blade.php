@@ -152,8 +152,8 @@ FAQ Manager
             reverseButtons: true,
             background: '#fff ',
             backdrop: `rgba(240,255,240,0.7)`,
-            confirmButtonColor: '#ed1574',
-            cancelButtonColor: '#299969',
+            confirmButtonColor: '#2a41e8',
+            cancelButtonColor: '#17a2b8',
         }).then((result) => {
             if (result.value) {
                 const csrf_token = $('meta[name="csrf-token"]').attr('content');

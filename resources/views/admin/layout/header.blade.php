@@ -1,4 +1,4 @@
-<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+<nav class="sb-topnav navbar navbar-expand navbar-light bg-light">
     <a class="navbar-brand" href="{{url('/')}}">
         <!-- {{env('APP_NAME')}} --><img src="{{asset('assets')}}/img/logo-admin-white.png"
             style="max-height:40px"></a><button class="btn btn-link btn-sm order-1 order-lg-0" id="sidebarToggle"
@@ -7,10 +7,10 @@
     <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
         <div class="input-group">
             @if (!is_null(Auth::guard('admin')->user()->last_signedin_date))
-            <span class="text-center text-white text-bold">Last Login Time :
+            <span class="text-center text-primary text-bold">Last Login Time :
                 {{
                     date('M d, Y h:i A', strtotime(Auth::guard('admin')->user()->last_signedin_date)))
-                    // \Carbon\Carbon::create( Auth::guard('admin')->user()->last_signedin_date)->diffForHumans()      
+                    // \Carbon\Carbon::create( Auth::guard('admin')->user()->last_signedin_date)->diffForHumans()
                 }}
             </span>
             @endif

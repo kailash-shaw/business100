@@ -1,17 +1,27 @@
   <footer class="py-4 bg-light mt-auto">
-      <div class="container-fluid">
+      <div class="container-fluid ">
           <div class="d-flex align-items-center justify-content-between small">
-              <div class="text-muted">Copyright &copy;
+              <div class="text-muted fa-lg">&copy; {{date('Y')}}
                   <a href="http://staging.business101.ca/" target="_blank" rel="noopener noreferrer">
-                      Business101.ca
+                      <b> {{ env('APP_NAME') }}</b>
                   </a>
-                  {{date('Y')}}
+                  All Rights Reserved.
               </div>
-              {{-- <div>
-                  <a href="#">Privacy Policy</a>
-                  &middot;
-                  <a href="#">Terms &amp; Conditions</a>
-              </div> --}}
+              <div>
+                  <a href="#" class="mr-2 fa-2x">
+                      <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="#" class="mr-2 fa-2x">
+                      <i class="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" class="mr-2 fa-2x">
+                      <i class="fab fa-google-plus-g"></i>
+                  </a>
+                  <a href="#" class="mr-2 fa-2x">
+                      <i class="fab fa-linkedin-in"></i>
+                  </a>
+
+              </div>
           </div>
       </div>
   </footer>
