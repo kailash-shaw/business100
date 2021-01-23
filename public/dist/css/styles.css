@@ -2885,8 +2885,8 @@ fieldset:disabled a.btn {
 
 .btn-warning {
     color: #ffffff;
-    background-color: #ed1574;
-    border-color: #ed1574;
+    background-color: #dc3139;
+    border-color: #dc3139;
 }
 
 .btn-warning:hover {
@@ -2906,8 +2906,8 @@ fieldset:disabled a.btn {
 .btn-warning.disabled,
 .btn-warning:disabled {
     color: #ffffff;
-    background-color: #ed1574;
-    border-color: #ed1574;
+    background-color: #dc3139;
+    border-color: #dc3139;
 }
 
 .btn-warning:not(:disabled):not(.disabled):active,
@@ -5655,7 +5655,7 @@ a.badge-dark.focus {
 }*/
 
 .alert-danger {
-    color: #ed1574;
+    color: #dc3139;
     background-color: #fff;
     border-color: #f5c6cb;
 }
@@ -8504,8 +8504,8 @@ button.bg-dark:focus {
 
 .mt-2,
 .my-2 {
-    margin-top: 0.5rem !important;
-    color: #888 !important;
+    margin-top: 0.6rem !important;
+    color: #4a5eeb !important;
 }
 
 .mr-2,
@@ -10750,7 +10750,7 @@ button.bg-dark:focus {
 }
 
 .text-primary {
-    color: #007bff !important;
+    color: #4a5eeb !important;
 }
 
 a.text-primary:hover,
@@ -10795,12 +10795,12 @@ a.text-warning:focus {
 }
 
 .text-danger {
-    color: #ed1574 !important;
+    color: #dc3139 !important;
 }
 
 a.text-danger:hover,
 a.text-danger:focus {
-    color: #a71d2a !important;
+    color: #fd787e !important;
 }
 
 .text-light {
@@ -11281,7 +11281,7 @@ body {
 }
 
 .card-outline-warning {
-    border-top: 3px solid #ed1574;
+    border-top: 3px solid #dc3139;
 }
 
 .card-outline-default {

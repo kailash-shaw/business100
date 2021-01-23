@@ -61,30 +61,33 @@ Login
                 </div>
 
                 @if ($errors->any())
-                <div class="alert alert-danger">
-                    {{-- <ul>
-                                    @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
+                <div class="notification error closeable">
+                    @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
                     @endforeach
-                    </ul> --}}
-                    Please enter correct login information.
+                    <a class="close" href="#"></a>
                 </div>
+
+                <div class="notification error closeable">
+                    <p> Please enter correct login information.</p>
+                    <a class="close" href="#"></a>
+                </div>
+
                 @endif
 
                 @if (Session::has('alert-danger'))
-                <div class="alert alert-danger">
-                    {{Session::get('alert-danger')}}
+                <div class="notification error closeable">
+                    <p> {{Session::get('alert-danger')}}</p>
+                    <a class="close" href="#"></a>
                 </div>
                 @endif
-
 
                 @if (Session::has('alert-success'))
-                <div class="alert alert-success">
-                    {{Session::get('alert-success')}}
+                <div class="notification success closeable">
+                    <p> {{Session::get('alert-success')}}</p>
+                    <a class="close" href="#"></a>
                 </div>
                 @endif
-
-
 
                 <!-- Form -->
                 <form method="post" id="login-form">
@@ -93,24 +96,20 @@ Login
                         <i class="icon-material-baseline-mail-outline"></i>
                         <input type="text" class="input-text with-border" name="email" id="emailaddress"
                             placeholder="Email Address" required value="{{old('email')}}" />
-                        @if($errors->has('email'))
-                        <small class="f-s-12 text-danger">
-                            {{$errors->first('email')}}
-                        </small>
-                        @endif
+                        @error('email')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="input-with-icon-left">
                         <i class="icon-material-outline-lock"></i>
                         <input type="password" class="input-text with-border" name="password" id="password"
                             placeholder="Password" required />
-                        @if($errors->has('password'))
-                        <small class="f-s-12 text-danger">
-                            {{$errors->first('password')}}
-                        </small>
-                        @endif
+                        @error('password')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
                     </div>
-                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <a href="{{ url('forgot-password') }}" class="forgot-password">Forgot Password?</a>
 
 
                     <!-- Button -->

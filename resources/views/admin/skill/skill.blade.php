@@ -111,12 +111,5 @@ Skill Manager
 
 
 @push('inline_js')
-<!--:- add js code -:---->
-
-{{-- <script src="//cdn.ckeditor.com/4.13.1/standard/ckeditor.js"></script>
-<script>
-    CKEDITOR.replace('description');
-
-</script> --}}
 
 @endpush

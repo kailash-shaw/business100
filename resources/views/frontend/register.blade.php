@@ -58,13 +58,15 @@ Register
                     <span>Already have an account? <a href="{{route('login')}}">Log In!</a></span>
                 </div>
                 @if ($errors->any())
-                <div class="alert alert-danger">
-                    {{-- <ul>
-                                    @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                    @endforeach
-                    </ul> --}}
-                    Please enter correct login information.
+                {{-- <ul>
+                    @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+                </ul> --}}
+
+                <div class="notification error closeable">
+                    <p> Please enter correct login information.</p>
+                    <a class="close" href="#"></a>
                 </div>
                 @endif
 
@@ -87,7 +89,7 @@ Register
                     <div class="account-type">
                         <div>
                             <input type="radio" name="user_type" id="freelancer-radio" class="account-type-radio"
-                                checked value="freelancer" />
+                                checked value="seeker" />
                             <label for="freelancer-radio" class="ripple-effect-dark"><i
                                     class="icon-material-outline-account-circle"></i> Freelancer</label>
                         </div>
@@ -101,39 +103,55 @@ Register
                     </div>
 
                     <!-- Form -->
+                    <div class="input-with-icon-left">
+                        <i class="icon-material-baseline-mail-outline"></i>
+                        <input type="text" class="input-text with-border" name="first_name" id="first_name-register"
+                            placeholder="First Nname" required value="{{old('first_name')}}" />
+
+                        @error('first_name')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+
+                    </div>
+                    <div class="input-with-icon-left">
+                        <i class="icon-material-baseline-mail-outline"></i>
+                        <input type="text" class="input-text with-border" name="last_name" id="last_name-register"
+                            placeholder="Last Name" value="{{old('last_name')}}" />
+                        @error('last_name')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+                    </div>
 
                     <div class="input-with-icon-left">
                         <i class="icon-material-baseline-mail-outline"></i>
                         <input type="text" class="input-text with-border" name="email" id="emailaddress-register"
                             placeholder="Email Address" required value="{{old('email')}}" />
-                        @if($errors->has('email'))
-                        <small class="f-s-12 text-danger">
-                            {{$errors->first('email')}}
-                        </small>
-                        @endif
-                    </div>
 
+                        @error('email')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+
+                    </div>
                     <div class="input-with-icon-left" title="Should be at least 8 characters long"
                         data-tippy-placement="bottom">
                         <i class="icon-material-outline-lock"></i>
                         <input type="password" class="input-text with-border" name="password" id="password-register"
                             placeholder="Password" required />
-                        @if($errors->has('password'))
-                        <small class="f-s-12 text-danger">
-                            {{$errors->first('password')}}
-                        </small>
-                        @endif
+
+                        @error('password')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <div class="input-with-icon-left">
                         <i class="icon-material-outline-lock"></i>
                         <input type="password" class="input-text with-border" name="cpassword"
                             id="password-repeat-register" placeholder="Repeat Password" required />
-                        @if($errors->has('cpassword'))
-                        <small class="f-s-12 text-danger">
-                            {{$errors->first('cpassword')}}
-                        </small>
-                        @endif
+
+                        @error('cpassword')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+
                     </div>
 
 

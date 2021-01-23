@@ -151,7 +151,7 @@ Content Manager
             cancelButtonText: '<i class="fa fa-lg  fa-arrow-alt-circle-left"></i> No, cancel!',
             reverseButtons: true,
             background: '#fff ',
-            backdrop: `rgba(240,255,240,0.7)`,
+            backdrop: `rgb(240 242 255 / 70%)`,
             confirmButtonColor: '#2a41e8',
             cancelButtonColor: '#17a2b8',
         }).then((result) => {

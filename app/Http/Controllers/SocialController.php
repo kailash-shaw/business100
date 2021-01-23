@@ -65,7 +65,7 @@ class SocialController extends Controller
             Auth::loginUsingId($user->id);
 
             //assign role for user
-            if ($user_type == 'freelancer') {
+            if ($user_type == 'seeker') {
                 $user->assignRole(1);
             } else {
                 $user->assignRole(2);
@@ -74,8 +74,8 @@ class SocialController extends Controller
             //remove user type from session
             $request->session()->forget('user_type');
             // dd($user, $user->id, Auth::user()->hasRole('freelancer'), Auth::user()->hasRole('employer'));
-            if (Auth::user()->hasRole('freelancer')) {
-                return redirect()->route('freelancer.dashboard');
+            if (Auth::user()->hasRole('seeker')) {
+                return redirect()->route('seeker.dashboard');
             } else if (Auth::user()->hasRole('employer')) {
                 return redirect()->route('employer.dashboard');
             }

@@ -67,16 +67,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 });
 
 
-/***:- Freelancer section -:***/
-Route::group(['prefix' => 'freelancer', 'as' => 'freelancer.'], function () {
-    Route::group(['middleware' => 'role:freelancer'], function () {
-        Route::get('/', 'FreelancerController@index');
 
-        Route::get('dashboard', 'FreelancerController@dashboard')->name('dashboard');
-        Route::get('setting', 'FreelancerController@setting')->name('setting');
+/***:- SeekerController section -:***/
+Route::group(['prefix' => 'seeker', 'as' => 'seeker.'], function () {
+    Route::group(['middleware' => 'role:seeker'], function () {
+        Route::get('/', 'SeekerController@index');
+
+        Route::get('dashboard', 'SeekerController@dashboard')->name('dashboard');
+
+        Route::match(['get', 'post'], 'profile-setting', 'SeekerController@profileSetting')->name('profileSetting');
+        Route::match(['get', 'post'], 'account-setting', 'SeekerController@accountSetting')->name('accountSetting');
     });
 });
-
 
 /***:- Employer section -:***/
 Route::group(['prefix' => 'employer', 'as' => 'employer.'], function () {
@@ -99,62 +101,4 @@ Route::get('mail_testing', function () {
         $m->to('b100@yopmail.com', 'testing_from');
     });
     pr(111);
-});
-
-
-Route::get('/create_user', function () {
-
-    // $user = \App\User::create([
-    //     'first_name' => 'kailash',
-    //     'last_name' => 'shaw',
-    //     'email' => 'kailash@yopmail.com',
-    //     'password' => bcrypt(123456),
-    //     'status' => 1
-    // ]);
-
-
-    // $role = Role::create(['name' => 'recuiter']);
-
-    // $user->assignRole(1);
-
-
-    // Auth::loginUsingId(1);
-    $credentials = ['email' => 'kailash@yopmail.com', 'password' => '123456'];
-    // Auth::attempt($credentials);
-    Auth::guard('admin')->attempt($credentials);
-    // $users = \App\User::role('recruiter')->get();
-
-    if (Auth::guard('admin')->check()) {
-
-        return redirect()->route('rr');
-        // dd('logged in', Auth::user()->hasRole('recruiter'), Auth::check());
-        // The user is logged in...
-    } else {
-        dd('create-user');
-    }
-});
-
-Route::get('/recruiter', function () {
-
-
-    $users =  Auth::user()->hasRole('recruiter');
-    dd('recruiter-user', $users);
-})->name('rr')->middleware('role:recruiter');
-
-// Route::group(['middleware' => ['role:recruiter']], function () {
-//     Route::get('/recruiter', function () {
-
-
-//         $users =  Auth::user();
-//         dd('recruiter-user', $users);
-//     });
-// });
-
-Route::group(['middleware' => ['role:employee']], function () {
-    Route::get('/employee', function () {
-
-
-        $users =  Auth::user();
-        dd('employee-user', $users);
-    });
 });

@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 use DB;
-use File;
+
+
 
 class BlogController extends Controller
 {

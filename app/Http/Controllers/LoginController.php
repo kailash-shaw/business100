@@ -23,9 +23,10 @@ class LoginController extends Controller
             $user_type = $request->input('user_type');
 
             $user_data['password'] = bcrypt($user_data['password']);
-
+            $user_data['status'] = 1;
             $user = User::create($user_data);
-            if ($user_type == 'freelancer') {
+            //freelancer means job seeker
+            if ($user_type == 'seeker') {
                 $user->assignRole(1);
             } else {
                 $user->assignRole(2);
@@ -38,7 +39,10 @@ class LoginController extends Controller
 
     public function registerValidation($request, $id = '')
     {
+
         $rules = [
+            'first_name' => ['required', 'string', 'min:1', 'max:10'],
+            // 'last_name' => ['string', 'min:1', 'max:10'],
             'email' => ['required', 'email', Rule::unique('users')->ignore($id)],
             'password' => 'required|min:6',
             'cpassword' => 'required|same:password'
@@ -64,8 +68,8 @@ class LoginController extends Controller
                 $adminDaster = User::find($id);
                 $adminDaster->last_signedin_date =  Carbon::now();
                 $adminDaster->update();
-                if (Auth::user()->hasRole('freelancer')) {
-                    return redirect()->route('freelancer.dashboard');
+                if (Auth::user()->hasRole('seeker')) {
+                    return redirect()->route('seeker.dashboard');
                 } else if (Auth::user()->hasRole('employer')) {
                     return redirect()->route('employer.dashboard');
                 }
