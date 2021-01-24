@@ -62,11 +62,11 @@ class Handler extends ExceptionHandler
         if ($request->is('admin') || $request->is('admin/*')) {
             return redirect()->guest('/admin/login');
         }
-        if ($request->is('moderator') || $request->is('moderator/*')) {
-            return redirect()->guest('/moderator/login');
+        if ($request->is('seeker') || $request->is('seeker/*')) {
+            return redirect()->guest('/login');
         }
-        if ($request->is('patient') || $request->is('patient/*')) {
-            return redirect()->guest('/patient/login');
+        if ($request->is('employer') || $request->is('employer/*')) {
+            return redirect()->guest('/login');
         }
 
         return redirect()->guest(route('signin'));
