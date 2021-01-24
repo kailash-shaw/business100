@@ -13,11 +13,11 @@
 
               </li>
 
-              <li><a href="{{url('job-list')}}">Find Jobs</a>
+              <li><a href="{{url('jobs-list')}}">Find Jobs</a>
 
               </li>
 
-              <li><a href="{{url('blog-list')}}">Blog</a>
+              <li><a href="{{url('blog')}}">Blog</a>
 
               </li>
 

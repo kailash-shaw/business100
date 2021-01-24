@@ -8,11 +8,15 @@ Route::get('login/{provider}/callback', 'SocialController@Callback');
 
 Route::get('logout', 'LoginController@logout')->name('logout');
 
-Route::get('blog-list', 'HomeController@blogList');
+Route::get('blog', 'HomeController@blogList');
 Route::get('blog-detail/{id}', 'HomeController@blogDetail')->name('blogDetail');
-Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
 
-Route::get('job-list', 'HomeController@jobList');
+
+Route::group(['middleware' => ['role:seeker|role:employer']], function () {
+    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
+});
+
+Route::get('jobs-list', 'HomeController@jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
 Route::get('contact', 'HomeController@contactUs');
 Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
