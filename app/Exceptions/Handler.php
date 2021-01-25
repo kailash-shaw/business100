@@ -69,6 +69,6 @@ class Handler extends ExceptionHandler
             return redirect()->guest('/login');
         }
 
-        return redirect()->guest(route('signin'));
+        return redirect()->guest(route('login'));
     }
 }
