@@ -104,7 +104,7 @@ Register
 
                     <!-- Form -->
                     <div class="input-with-icon-left">
-                        <i class="icon-material-baseline-mail-outline"></i>
+                        <i class="icon-material-outline-group"></i>
                         <input type="text" class="input-text with-border" name="first_name" id="first_name-register"
                             placeholder="First Nname" required value="{{old('first_name')}}" />
 
@@ -114,7 +114,7 @@ Register
 
                     </div>
                     <div class="input-with-icon-left">
-                        <i class="icon-material-baseline-mail-outline"></i>
+                        <i class="icon-material-outline-group"></i>
                         <input type="text" class="input-text with-border" name="last_name" id="last_name-register"
                             placeholder="Last Name" value="{{old('last_name')}}" />
                         @error('last_name')

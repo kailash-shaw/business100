@@ -1,5 +1,8 @@
  <div class="right-side">
 
+     <!-- User Menu -->
+     @if (Auth::check())
+
      <!--  User Notifications -->
      <div class="header-widget hide-on-mobile">
 
@@ -154,10 +157,10 @@
      </div>
      <!--  User Notifications / End -->
 
-     <!-- User Menu -->
-     @if (Auth::check())
-     <div class="header-widget">
 
+
+
+     <div class="header-widget">
          <!-- Messages -->
          <div class="header-notifications user-menu">
              <div class="header-notifications-trigger">
@@ -181,7 +184,7 @@
                          <div class="user-name">
                              {{Auth::user()->first_name}} {{Auth::user()->last_name}}
                              <span>
-                                 {{Auth::user()->hasRole('freelancer')?'Freelancer':'Employer'}}
+                                 {{Auth::user()->hasRole('seeker')?'Job Seeker':'Employer'}}
                              </span>
                          </div>
                      </div>
