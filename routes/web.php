@@ -1,6 +1,6 @@
 <?php
 Route::get('/', 'HomeController@index');
-Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login');
+Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login')->middleware('guest');
 Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
 
 Route::get('login/{provider}', 'SocialController@redirect');

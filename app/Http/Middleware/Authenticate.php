@@ -17,10 +17,10 @@ class Authenticate extends Middleware
         if (!$request->expectsJson()) {
             if ($request->is('admin')) {
                 return route('adminLogin');
-            } elseif ($request->is('moderator')) {
-                return route('moderatorLogin');
+            } elseif ($request->is('seeker')) {
+                return route('login');
             }
-            return route('signin');
+            return route('login');
         }
     }
 }

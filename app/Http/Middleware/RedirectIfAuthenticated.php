@@ -21,15 +21,33 @@ class RedirectIfAuthenticated
         // if (Auth::guard($guard)->check()) {
         //     return redirect(RouteServiceProvider::HOME);
         // }
+
+        // dd(Auth::check());
+
+        if (!Auth::check()) {
+            if ($request->is('admin')) {
+                return route('adminLogin');
+            } else {
+                return redirect()->route('login');
+            }
+        }
+
+        // dd(Auth::user()->hasRole('seeker'));
+        if (Auth::user()->hasRole('seeker')) {
+            return redirect()->route('seeker.dashboard');
+        }
+        if (Auth::user()->hasRole('employer')) {
+            return redirect()->route('employer.dashboard');
+        }
+
+
         if ($guard == "admin" && Auth::guard($guard)->check()) {
             return redirect()->route('admin.dashboard');
         }
-        if ($guard == "moderator" && Auth::guard($guard)->check()) {
-            return redirect()->route('moderator.modDashboard');
-        }
-        if (Auth::guard($guard)->check()) {
-            return redirect()->route('home');
-        }
+
+        // if (Auth::guard($guard)->check()) {
+        //     return redirect()->route('home');
+        // }
         return $next($request);
     }
 }
