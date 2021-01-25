@@ -26,7 +26,7 @@ class RedirectIfAuthenticated
 
         if (!Auth::check()) {
             if ($request->is('admin')) {
-                return route('adminLogin');
+                return route('admin.adminLogin');
             } else {
                 return redirect()->route('login');
             }
