@@ -103,7 +103,7 @@ Blog Manager
                 },
                 {
                     data: 'blog_name',
-                    name: 'blog.name'
+                    name: 'blog.blog_name'
                 },
 
                 {
