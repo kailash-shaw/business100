@@ -16,9 +16,10 @@ class User extends Authenticatable
      *
      * @var array
      */
-    protected $fillable = [
-        'first_name', 'last_name', 'dob', 'email', 'password', 'profile_pic', 'status', 'provider', 'provider_id', 'phone_no', 'company_name', 'company_info', 'company_size', 'hear_about_us', 'credit_card_no', 'expiry_month', 'expiry_year', 'card_cvv', 'last_signedin_date'
-    ];
+    // protected $fillable = [
+    //     'first_name', 'last_name', 'dob', 'email', 'password', 'profile_pic', 'status', 'provider', 'provider_id', 'phone_no', 'company_name', 'company_info', 'company_size', 'hear_about_us', 'credit_card_no', 'expiry_month', 'expiry_year', 'card_cvv', 'last_signedin_date'
+    // ];
+    protected $guarded = [];
 
     /**
      * The attributes that should be hidden for arrays.
@@ -37,4 +38,15 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    public function userSkill()
+    {
+        return $this->belongsToMany('App\Skill', 'skill_user_relations', 'user_id', 'skill_id');
+    }
+
+    public function userAttachment()
+    {
+        return $this->hasMany('App\AttachmentUserRelation', 'user_id', 'id');
+    }
 }

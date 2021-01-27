@@ -1,7 +1,11 @@
 <?php
 Route::get('/', 'HomeController@index');
-Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login')->middleware('guest');
-Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
+
+
+Route::group(['middleware' => ['guest']], function () {
+    Route::match(['get', 'post'], 'login', 'LoginController@login')->name('login');
+    Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
+});
 
 Route::get('login/{provider}', 'SocialController@redirect');
 Route::get('login/{provider}/callback', 'SocialController@Callback');
@@ -16,7 +20,7 @@ Route::group(['middleware' => ['role:seeker|role:employer']], function () {
     Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
 });
 
-Route::get('jobs-list', 'HomeController@jobList');
+Route::get('jobs', 'HomeController@jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
 Route::get('contact', 'HomeController@contactUs');
 Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
@@ -81,6 +85,8 @@ Route::group(['prefix' => 'seeker', 'as' => 'seeker.'], function () {
 
         Route::match(['get', 'post'], 'profile-setting', 'SeekerController@profileSetting')->name('profileSetting');
         Route::match(['get', 'post'], 'account-setting', 'SeekerController@accountSetting')->name('accountSetting');
+
+        Route::get('delete-attachment/{id}', 'SeekerController@deleteAttachment')->name('deleteAttachment');
     });
 });
 

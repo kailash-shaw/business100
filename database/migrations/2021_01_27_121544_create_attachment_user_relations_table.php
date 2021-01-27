@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateMeetingTopicsTable extends Migration
+class CreateAttachmentUserRelationsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateMeetingTopicsTable extends Migration
      */
     public function up()
     {
-        Schema::create('meeting_topics', function (Blueprint $table) {
+        Schema::create('attachment_user_relations', function (Blueprint $table) {
             $table->id();
-            $table->integer('meeting_id')->unsigned()->nullable();
-            $table->integer('topic_id')->unsigned()->nullable();
+            $table->integer('user_id')->unsigned();
+            $table->string('attachment_link')->nullable();
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ class CreateMeetingTopicsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('meeting_topics');
+        Schema::dropIfExists('attachment_user_relations');
     }
 }

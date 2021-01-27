@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTopicMastersTable extends Migration
+class CreateSkillUserRelationsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,10 @@ class CreateTopicMastersTable extends Migration
      */
     public function up()
     {
-        Schema::create('topic_masters', function (Blueprint $table) {
+        Schema::create('skill_user_relations', function (Blueprint $table) {
             $table->id();
-            $table->integer('parent_id')->nullable();
-            $table->string('name')->nullable();
-            $table->boolean('status')->default(0);
+            $table->integer('user_id')->unsigned();
+            $table->integer('skill_id')->unsigned();
             $table->timestamps();
         });
     }
@@ -29,6 +28,6 @@ class CreateTopicMastersTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('topic_masters');
+        Schema::dropIfExists('skill_user_relations');
     }
 }

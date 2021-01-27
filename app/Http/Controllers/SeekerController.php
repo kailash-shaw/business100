@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\AttachmentUserRelation;
+use App\Country;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-
+use File;
 
 
 class SeekerController extends Controller
@@ -21,15 +23,21 @@ class SeekerController extends Controller
     {
         return view('seekerAdmin.seeker_dashboard');
     }
+
     public function profileSetting(Request $request)
     {
-        $userData = Auth::user();
+        $userData = User::with(['userSkill', 'userAttachment'])->findOrFail(Auth::user()->id);
 
 
         if ($request->isMethod('post')) {
             $this->profileSettingValidation($request, $userData->id);
             $user_update = User::findOrFail($userData->id);
-            $update_data = $request->except('_token', 'file');
+
+
+            // dd($request->all());
+            $update_data = $request->except('_token', 'file', 'attachment');
+            // $skills = $request->input('skills');
+            // $attachments = $request->input('attachments');
             if ($request->hasFile('file')) {
                 $files = $request->file('file');
 
@@ -39,18 +47,36 @@ class SeekerController extends Controller
 
                 //}
             }
+            if ($request->hasFile('attachment')) {
+                $files = $request->file('attachment');
+
+                $attachment_link = uploadMultiImages($files, 'attachment', null, ['thumbnail' => [100, null], 'preview' => [200, null]]);
+                $file_name
+                    = pathinfo($request->file('attachment')->getClientOriginalName(), PATHINFO_FILENAME);
+                // dd($file_name);
+                AttachmentUserRelation::create([
+                    'user_id' => $user_update->id,
+                    'file_original_name' =>   $file_name,
+                    'file_extension' => $request->file('attachment')->extension(),
+                    'attachment_link' => $attachment_link
+                ]);
+            }
             $user_update->update($update_data);
             $request->session()->flash('alert-success', 'You have update profile successfully.');
             return back();
         }
-        return view('seekerAdmin.seeker_profile', compact('userData'));
+        $country = Country::all();
+        return view('seekerAdmin.seeker_profile', compact('userData', 'country'));
     }
+
     public function profileSettingValidation($request, $id = '')
     {
 
         $rules = [
             'first_name' => ['required', 'string', 'min:1', 'max:10'],
             'email' => ['required', 'email', Rule::unique('users')->ignore($id)],
+            'file' => 'mimes:jpeg,jpg,png|max:5000',
+            'attachment' => 'mimes:jpeg,jpg,png,pdf,docx,doc|max:10000'
             // 'password' => 'required|min:6',
             // 'cpassword' => 'required|same:password'
         ];
@@ -61,6 +87,21 @@ class SeekerController extends Controller
         Validator::make($request->all(), $rules, $message)->validate();
     }
 
+    public function deleteAttachment(Request $request, $id)
+    {
+        // dd($id);
+        $attchment = AttachmentUserRelation::findOrFail($id);
+        if ((!empty($attchment->attachment_link) || !is_null($attchment->attachment_link)) && $attchment->attachment_link !== '') {
+            $imgPath = public_path() . '/uploads/attachement/';
+            $originalPath = $imgPath . '/original/';
+            if (File::exists($originalPath . $attchment->attachment_link)) {
+                unlink($originalPath . $attchment->attachment_link);
+            }
+        }
+        $attchment->delete();
+        $request->session()->flash('alert-success', 'You have deleted attachement successfully.');
+        return back();
+    }
     public function accountSetting(Request $request)
     {
         if ($request->isMethod('post')) {

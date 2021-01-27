@@ -163,7 +163,7 @@
              <div class="header-notifications-trigger">
                  <a href="{{url('frontend_assets')}}/#">
                      <div class="user-avatar status-online"><img
-                             src="{{(is_null(Auth::user()->profile_pic)||empty(Auth::user()->profile_pic))?url('frontend_assets/images/user-avatar-small-01.jpg'):url('uploads/profile/originl',Auth::user()->profile_pic)}}"
+                             src="{{(is_null(Auth::user()->profile_pic)||empty(Auth::user()->profile_pic))?url('frontend_assets/images/user-avatar-placeholder.png'):url('uploads/profile/original',Auth::user()->profile_pic)}}"
                              alt="">
                      </div>
                  </a>
@@ -178,7 +178,7 @@
                      <!-- User Name / Avatar -->
                      <div class="user-details">
                          <div class="user-avatar status-online"><img
-                                 src="{{(is_null(Auth::user()->profile_pic)||empty(Auth::user()->profile_pic))?url('frontend_assets/images/user-avatar-small-01.jpg'):url('uploads/profile/originl',Auth::user()->profile_pic)}}"
+                                 src="{{(is_null(Auth::user()->profile_pic)||empty(Auth::user()->profile_pic))?url('frontend_assets/images/user-avatar-placeholder.png'):url('uploads/profile/original',Auth::user()->profile_pic)}}"
                                  alt=""></div>
                          <div class="user-name">
                              {{Auth::user()->first_name}} {{Auth::user()->last_name}}
@@ -201,14 +201,14 @@
 
                      <li>
                          <a
-                             href="{{Auth::user()->hasRole('freelancer')?route('freelancer.dashboard'):route('employer.dashboard')}}">
+                             href="{{Auth::user()->hasRole('seeker')?route('seeker.dashboard'):route('employer.dashboard')}}">
                              <i class="icon-material-outline-dashboard"></i>
                              Dashboard
                          </a>
                      </li>
                      <li>
                          <a
-                             href="{{Auth::user()->hasRole('freelancer')?route('freelancer.setting'):route('employer.setting')}}">
+                             href="{{Auth::user()->hasRole('seeker')?route('seeker.profileSetting'):route('employer.setting')}}">
                              <i class="icon-material-outline-settings"></i>
                              Settings
                          </a>
