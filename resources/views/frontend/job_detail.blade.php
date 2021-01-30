@@ -77,6 +77,20 @@ Job Detail
             @endif
 
             <div class="single-page-section">
+
+                @if (Session::has('job_applied_success'))
+                <div class="notification success closeable">
+                    <p> {{Session::get('job_applied_success')}}</p>
+                    <a class="close" href="#"></a>
+                </div>
+                @endif
+                @if (Session::has('job_applied_error'))
+                <div class="notification error closeable">
+                    <p> {{Session::get('job_applied_error')}}</p>
+                    <a class="close" href="#"></a>
+                </div>
+                @endif
+
                 <h3 class="margin-bottom-25">Job Description</h3>
                 <p>{!! html_entity_decode($jobDetail->job_description) !!}</p>
 

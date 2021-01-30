@@ -124,7 +124,16 @@ class HomeController extends Controller
     {
         $this->applyJobValidation($request);
 
+
         $user_id = Auth::user()->id;
+        $existing_job = JobUserRel::where(['user_id' =>  $user_id, 'job_id' => 3])->first();
+
+        if (is_null($existing_job)) {
+
+            $request->session()->flash('job_applied_error', 'You have already aplied for this job. ');
+            return back();
+        }
+
         if ($request->hasFile('attachment')) {
             $files = $request->file('attachment');
 
@@ -144,6 +153,8 @@ class HomeController extends Controller
             'user_id' => $user_id,
             'job_id' => $id
         ]);
+        $request->session()->flash('job_applied_success', 'You have successfully aplied for this job. ');
+        return back();
     }
 
     public function applyJobValidation($request)
