@@ -668,6 +668,7 @@ class ComposerStaticInit2547077e6b7449e62d8c0c88ce914cfa
         'App\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyCsrfToken.php',
         'App\\Http\\ViewComposers\\PatientMeetingCountComposer' => __DIR__ . '/../..' . '/app/Http/ViewComposers/PatientMeetingCountComposer.php',
         'App\\Job' => __DIR__ . '/../..' . '/app/Job.php',
+        'App\\JobUserRel' => __DIR__ . '/../..' . '/app/JobUserRel.php',
         'App\\Keyword' => __DIR__ . '/../..' . '/app/Keyword.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'App\\Providers\\AuthServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AuthServiceProvider.php',

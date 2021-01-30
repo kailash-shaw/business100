@@ -256,7 +256,7 @@ Profile Update
         <!-- Button -->
 
         <div class="col-xl-12">
-            <button type="submit" class="button button-sliding-icon ripple-effect margin-top-30">Update
+            <button type="submit" class="button button-sliding-icon ripple-effect margin-top-30">Save Changes
                 <i class="icon-material-outline-arrow-right-alt"></i>
             </button>
             {{-- <a href="#" class="button ripple-effect big margin-top-30">Save Changes</a> --}}

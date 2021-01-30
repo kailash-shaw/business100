@@ -59,11 +59,12 @@ if (!function_exists('uploadMultiImages')) {
         $imgPath = public_path() . '/uploads/' . $folder_name;
         $image_name = null;
 
-        if (!is_null($file)) {
-            $image_name = date('dmYHis') . '.' . $file->getClientOriginalExtension();
+        $file_extension = $file->getClientOriginalExtension();
+        $image_name = date('dmYHis') . '.' . $file_extension;
+        $originalPath = $imgPath . '/original/';
 
-            $originalPath = $imgPath . '/original/';
-
+        //check file typeJPG, PNG, GIF or WebP
+        if (!is_null($file) && in_array(strtolower($file_extension), ['jpg', 'png', 'gif', 'webp'])) {
             #delete existing file
             if ((!empty($existing_file_name) || !is_null($existing_file_name)) && $existing_file_name !== '') {
                 if (File::exists($originalPath . $existing_file_name)) {
@@ -110,6 +111,8 @@ if (!function_exists('uploadMultiImages')) {
             }
             # Free up memory
             $makeImake->destroy();
+        } else {
+            $file = $file->move($originalPath, $image_name);
         }
         return $image_name;
     }

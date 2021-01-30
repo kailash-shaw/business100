@@ -49,6 +49,7 @@ return array(
     'App\\Http\\Middleware\\VerifyCsrfToken' => $baseDir . '/app/Http/Middleware/VerifyCsrfToken.php',
     'App\\Http\\ViewComposers\\PatientMeetingCountComposer' => $baseDir . '/app/Http/ViewComposers/PatientMeetingCountComposer.php',
     'App\\Job' => $baseDir . '/app/Job.php',
+    'App\\JobUserRel' => $baseDir . '/app/JobUserRel.php',
     'App\\Keyword' => $baseDir . '/app/Keyword.php',
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',
     'App\\Providers\\AuthServiceProvider' => $baseDir . '/app/Providers/AuthServiceProvider.php',

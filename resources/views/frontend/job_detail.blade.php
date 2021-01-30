@@ -26,9 +26,12 @@ Job Detail
             <div class="col-md-12">
                 <div class="single-page-header-inner">
                     <div class="left-side">
-                        <div class="header-image"><a href="single-company-profile.html"><img
-                                    src="{{is_null($jobDetail->logo) ? url('frontend_assets/images/company-logo-03a.png') : url('uploads/job/original', $jobDetail->logo)}}"
-                                    alt=""></a></div>
+                        <div class="header-image">
+                            <a href="single-company-profile.html">
+                                <img src="{{is_null($jobDetail->logo) ? url('frontend_assets/images/company-logo-03a.png') : url('uploads/job/original', $jobDetail->logo)}}"
+                                    alt="">
+                            </a>
+                        </div>
                         <div class="header-details">
                             <h3>{{$jobDetail->job_title}}</h3>
                             <h5>About the Employer</h5>
@@ -66,6 +69,12 @@ Job Detail
 
         <!-- Content -->
         <div class="col-xl-8 col-lg-8 content-right-offset">
+            @if (Session::has('job_apply'))
+            <div class="notification success closeable">
+                <p> {{Session::get('job_apply')}}</p>
+                <a class="close" href="#"></a>
+            </div>
+            @endif
 
             <div class="single-page-section">
                 <h3 class="margin-bottom-25">Job Description</h3>
@@ -156,8 +165,11 @@ Job Detail
         <div class="col-xl-4 col-lg-4">
             <div class="sidebar-container">
 
-                <a href="#small-dialog" class="apply-now-button popup-with-zoom-anim">Apply Now <i
-                        class="icon-material-outline-arrow-right-alt"></i></a>
+                <a href="{{ Auth::check()?'#small-dialog' : url('login') }}" id="small_dialog"
+                    class="apply-now-button {{ Auth::check()?'popup-with-zoom-anim':''}}">Apply Now
+                    <i class="icon-material-outline-arrow-right-alt"></i>
+                </a>
+
 
                 <!-- Sidebar Widget -->
                 <div class="sidebar-widget">
@@ -239,6 +251,92 @@ Job Detail
 <div class="margin-top-40"></div>
 <!-- Spacer / End-->
 
+
+
+<!-- Apply for a job popup
+================================================== -->
+<div id="small-dialog" class="zoom-anim-dialog mfp-hide dialog-with-tabs">
+
+    <!--Tabs -->
+    <div class="sign-in-form">
+
+        <ul class="popup-tabs-nav">
+            <li><a href="#tab">Apply Now</a></li>
+        </ul>
+
+        <div class="popup-tabs-container">
+
+            <!-- Tab -->
+            <div class="popup-tab-content" id="tab">
+
+                <!-- Welcome Text -->
+                <div class="welcome-text">
+                    <h3>Attach File With CV</h3>
+                </div>
+
+                <!-- Form -->
+
+                <form action="{{ route('applyJob',['id'=>$jobDetail->id]) }}" method="post" id="apply-now-form"
+                    enctype='multipart/form-data'>
+                    @csrf
+
+                    <div class="input-with-icon-left">
+                        <i class="icon-material-outline-account-circle"></i>
+                        <input type="text" class="input-text with-border" name="first_name" id="first_name"
+                            placeholder="First Name" required
+                            value="{{ Auth::check()?Auth::user()->first_name:old('first_name') }}" />
+
+                        @error('first_name')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="input-with-icon-left">
+                        <i class="icon-material-outline-account-circle"></i>
+                        <input type="text" class="input-text with-border" name="last_name" id="last_name"
+                            placeholder="Last Name" required
+                            value="{{ Auth::check()?Auth::user()->last_name:old('last_name') }}" />
+
+                        @error('last_name')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="input-with-icon-left">
+                        <i class="icon-material-baseline-mail-outline"></i>
+                        <input type="text" class="input-text with-border" name="email" id="emailaddress"
+                            placeholder="Email Address" required
+                            value="{{ Auth::check()?Auth::user()->email:old('email') }}" />
+                        @error('email')
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="uploadButton">
+                        <input class="uploadButton-input" type="file" accept="image/*, application/pdf" id="upload-cv" /
+                            name="attachment">
+                        <label class="uploadButton-button ripple-effect" for="upload-cv">Select File</label>
+                        <span class="uploadButton-file-name">Upload your CV / resume relevant file. <br> Max. file size:
+                            50 MB.</span>
+
+                        @error('attachment')
+                        <br>
+                        <div class="error_message">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                </form>
+
+                <!-- Button -->
+                <button class="button margin-top-35 full-width button-sliding-icon ripple-effect" type="submit"
+                    form="apply-now-form">Apply Now <i class="icon-material-outline-arrow-right-alt"></i></button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Apply for a job popup / End -->
+
 @endsection
 
 @section('inline_js_cdn')
@@ -266,4 +364,14 @@ Job Detail
     }
 
 </script>
+
+@if ($errors->any())
+<script>
+    $("document").ready(function () {
+        $("#small_dialog").click();
+    });
+
+</script>
+
+@endif
 @endpush

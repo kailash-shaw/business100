@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\AttachmentUserRelation;
 use App\Blog;
 use App\Category;
 use App\Comment;
@@ -9,12 +10,15 @@ use App\Contact;
 use App\ContractType;
 use App\EmploymentType;
 use App\Job;
+use App\JobUserRel;
 use App\Tag;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
 
 class HomeController extends Controller
 {
@@ -115,6 +119,54 @@ class HomeController extends Controller
         $jobDetail = Job::with(['employmentType', 'contractType'])->findOrFail($id);
         return view('frontend.job_detail', compact('jobDetail'));
     }
+
+    public function applyJob(Request $request, $id)
+    {
+        $this->applyJobValidation($request);
+
+        $user_id = Auth::user()->id;
+        if ($request->hasFile('attachment')) {
+            $files = $request->file('attachment');
+
+            $attachment_link = uploadMultiImages($files, 'attachment', null, ['thumbnail' => [100, null], 'preview' => [200, null]]);
+            $file_name
+                = pathinfo($request->file('attachment')->getClientOriginalName(), PATHINFO_FILENAME);
+
+            AttachmentUserRelation::create([
+                'user_id' => $user_id,
+                'file_original_name' =>   $file_name,
+                'file_extension' => $request->file('attachment')->getClientOriginalExtension(),
+                'attachment_link' => $attachment_link
+            ]);
+        }
+
+        JobUserRel::create([
+            'user_id' => $user_id,
+            'job_id' => $id
+        ]);
+    }
+
+    public function applyJobValidation($request)
+    {
+        $rules = [
+            'first_name' => ['required', 'string', 'min:1', 'max:10'],
+            'email' => ['required', 'email', 'exists:users'],
+            'attachment' => 'required|mimes:jpeg,jpg,png,pdf,docx,doc|max:10000'
+        ];
+        $message = [];
+
+        Validator::make($request->all(), $rules, $message)->validate();
+    }
+
+
+    public function removeMyJob(Request $request, $id)
+    {
+        $myjob = JobUserRel::findOrFail($id);
+        $myjob->delete();
+        $request->session()->flash('my_job_removed', 'You have successfully removed this job.');
+        return back();
+    }
+
 
     public function contactUs(Request $request)
     {

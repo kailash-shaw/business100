@@ -16,12 +16,20 @@ Route::get('blog', 'HomeController@blogList');
 Route::get('blog-detail/{id}', 'HomeController@blogDetail')->name('blogDetail');
 
 
-Route::group(['middleware' => ['role:seeker|role:employer']], function () {
-    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
-});
 
 Route::get('jobs', 'HomeController@jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
+
+Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
+
+Route::group(['middleware' => ['role:seeker|role:employer']], function () {
+    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
+    Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
+});
+
+
+
+
 Route::get('contact', 'HomeController@contactUs');
 Route::post('contact-post', 'HomeController@contactPost')->name('contactPost');
 
@@ -82,6 +90,8 @@ Route::group(['prefix' => 'seeker', 'as' => 'seeker.'], function () {
         Route::get('/', 'SeekerController@index');
 
         Route::get('dashboard', 'SeekerController@dashboard')->name('dashboard');
+
+        Route::match(['get', 'post'], 'my-jobs', 'SeekerController@myJobs')->name('myJobs');
 
         Route::match(['get', 'post'], 'profile-setting', 'SeekerController@profileSetting')->name('profileSetting');
         Route::match(['get', 'post'], 'account-setting', 'SeekerController@accountSetting')->name('accountSetting');

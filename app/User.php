@@ -45,8 +45,14 @@ class User extends Authenticatable
         return $this->belongsToMany('App\Skill', 'skill_user_relations', 'user_id', 'skill_id');
     }
 
+
     public function userAttachment()
     {
         return $this->hasMany('App\AttachmentUserRelation', 'user_id', 'id');
+    }
+
+    public function userJob()
+    {
+        return $this->belongsToMany('App\Job', 'job_user_rels', 'user_id', 'job_id')->withPivot('created_at');
     }
 }

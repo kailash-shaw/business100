@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\AttachmentUserRelation;
 use App\Country;
+use App\Job;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use File;
-
+use DB;
 
 class SeekerController extends Controller
 {
@@ -53,17 +54,17 @@ class SeekerController extends Controller
                 $attachment_link = uploadMultiImages($files, 'attachment', null, ['thumbnail' => [100, null], 'preview' => [200, null]]);
                 $file_name
                     = pathinfo($request->file('attachment')->getClientOriginalName(), PATHINFO_FILENAME);
-                // dd($file_name);
+
                 AttachmentUserRelation::create([
                     'user_id' => $user_update->id,
                     'file_original_name' =>   $file_name,
-                    'file_extension' => $request->file('attachment')->extension(),
+                    'file_extension' => $request->file('attachment')->getClientOriginalExtension(),
                     'attachment_link' => $attachment_link
                 ]);
             }
             $user_update->update($update_data);
             $request->session()->flash('alert-success', 'You have update profile successfully.');
-            return back();
+            return  back();
         }
         $country = Country::all();
         return view('seekerAdmin.seeker_profile', compact('userData', 'country'));
@@ -102,6 +103,22 @@ class SeekerController extends Controller
         $request->session()->flash('alert-success', 'You have deleted attachement successfully.');
         return back();
     }
+
+    public function myJobs(Request $request)
+    {
+        $user_id = Auth::user()->id;
+
+        $jobPagination = DB::table('jobs')
+            ->join('job_user_rels', 'job_user_rels.job_id', '=', 'jobs.id')
+            ->join('employment_types', 'employment_types.id', '=', 'jobs.employment_type_id')
+            ->join('contract_types', 'contract_types.id', '=', 'jobs.contract_type_id')
+            ->where('job_user_rels.user_id', $user_id)
+            ->select('jobs.*', 'job_user_rels.id as my_job_id', 'job_user_rels.created_at as applied_dated', 'employment_types.name as employment_type_name', 'contract_types.name as contract_type_name')->paginate(10);
+
+        return view('seekerAdmin.myJob', compact('jobPagination'));
+    }
+
+
     public function accountSetting(Request $request)
     {
         if ($request->isMethod('post')) {
