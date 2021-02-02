@@ -24,7 +24,14 @@
                                   Messages <span class="nav-tag">2</span></a></li>
                           <li class=" {{ mainMenuActive('seeker/my-jobs') }}"><a href="{{ route('seeker.myJobs') }}"><i
                                       class="icon-material-outline-star-border"></i>
+                                  My Jobs</a></li>
+
+                          <li class=" {{ mainMenuActive('seeker/bookmark') }}"><a
+                                  href="{{ route('seeker.bookmarkJobsList') }}"><i
+                                      class="icon-material-outline-star-border"></i>
                                   Bookmarks</a></li>
+
+
                           <li><a href="dashboard-reviews.html"><i class="icon-material-outline-rate-review"></i>
                                   Reviews</a></li>
                       </ul>

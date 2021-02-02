@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\AttachmentUserRelation;
 use App\Blog;
+use App\Bookmark;
 use App\Category;
 use App\Comment;
 use App\Contact;
@@ -177,6 +178,7 @@ class HomeController extends Controller
         $request->session()->flash('my_job_removed', 'You have successfully removed this job.');
         return back();
     }
+
 
 
     public function contactUs(Request $request)

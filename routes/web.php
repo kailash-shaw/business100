@@ -22,9 +22,14 @@ Route::get('job-detail/{id}', 'HomeController@jobDetail');
 
 Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
 
+
 Route::group(['middleware' => ['role:seeker|role:employer']], function () {
-    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
     Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
+
+    Route::get('bookmark-add-remove/{id}', 'BookmarkController@show');
+    //  Route::get('bookmark-remove/{id}', 'BookmarkController@destroy');
+
+    Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
 });
 
 
@@ -97,6 +102,8 @@ Route::group(['prefix' => 'seeker', 'as' => 'seeker.'], function () {
         Route::match(['get', 'post'], 'account-setting', 'SeekerController@accountSetting')->name('accountSetting');
 
         Route::get('delete-attachment/{id}', 'SeekerController@deleteAttachment')->name('deleteAttachment');
+
+        Route::get('bookmark-jobs-list', 'BookmarkController@index')->name('bookmarkJobsList');
     });
 });
 

@@ -1,5 +1,7 @@
 <?php
 
+use App\Bookmark;
+
 function encryptor($action, $string)
 {
     $output = false;
@@ -167,6 +169,19 @@ if (!function_exists('editMenuActive')) {
     }
 }
 
+if (!function_exists('bookmarkStatus')) {
+    function bookmarkStatus($job_id)
+    {
+        $user_id = \Illuminate\Support\Facades\Auth::user()->id;
+        $bookmark = Bookmark::where([
+            'user_id' => $user_id,
+            'job_id' => $job_id,
+        ])->get();
+
+        return (count($bookmark) > 0) ? true : false;
+    }
+}
+
 
 
 function sendUserMail($email_template = 'MailSample', $userData = array())
@@ -188,63 +203,7 @@ function urlGeneratorString($title)
 }
 
 
-function attachedPatientList($meeting_id)
-{
-    $group_id = [];
-    $meeting_group_id = DB::table('meeting_groups')
-        ->join('group_masters', 'group_masters.id', '=', 'meeting_groups.group_id')
-        ->where('group_masters.status', '!=', '2')
-        ->where('meeting_groups.meeting_id', $meeting_id)
-        ->select('meeting_groups.group_id')->get();
 
-    if (count($meeting_group_id) > 0) {
-        $group_id = $meeting_group_id->pluck('group_id')->toArray();
-    }
-
-    $topic_id = [];
-    $meeting_topic_id = DB::table('meeting_topics')
-        ->join('topic_masters', 'topic_masters.id', '=', 'meeting_topics.topic_id')
-        ->where('topic_masters.status', '!=', '2')
-        ->where('meeting_topics.meeting_id', $meeting_id)
-        ->select('meeting_topics.topic_id')->get();
-
-    //dd($meeting_topic_id, $meeting_id);
-    if (count($meeting_topic_id) > 0) {
-        $topic_id = $meeting_topic_id->pluck('topic_id')->toArray();
-    }
-
-
-    $activity_id = [];
-    $meeting_activity_id = DB::table('meeting_activities')
-        ->join('activity_masters', 'activity_masters.id', '=', 'meeting_activities.activity_id')
-        ->where('activity_masters.status', '!=', '2')
-        ->where('meeting_id', $meeting_id)->select('meeting_activities.activity_id')->get();
-
-    if (count($meeting_activity_id) > 0) {
-        $activity_id = $meeting_activity_id->pluck('activity_id')->toArray();
-    }
-
-    //dd($meeting_id, $mod_id, $group_id, $topic_id, $activity_id);
-
-    $patient_list = \App\PatientMaster::with(['getGroupMaster', 'getTopicMaster', 'getActivityMaster'])
-        ->where(function ($query) use ($group_id, $topic_id, $activity_id) {
-
-            $query->orWhereHas('getGroupMaster', function ($q) use ($group_id) {
-                $q->whereIn('group_masters.id', $group_id);
-            });
-
-            $query->orWhereHas('getTopicMaster', function ($q) use ($topic_id) {
-                $q->whereIn('topic_masters.id', $topic_id);
-            });
-
-            $query->orWhereHas('getActivityMaster', function ($q) use ($activity_id) {
-                $q->whereIn('activity_masters.id', $activity_id);
-            });
-        })
-        ->select('patient_masters.*', DB::raw('CONCAT(firstname," ",lastname) as name'), DB::raw('CONCAT(month,"/",day,"/",year) as DOB'))->get();
-
-    return  $patient_list;
-}
 function ordinal($number)
 {
     $ends = array('th', 'st', 'nd', 'rd', 'th', 'th', 'th', 'th', 'th', 'th');

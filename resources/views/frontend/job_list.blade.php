@@ -79,6 +79,12 @@ Job List
             </div>
 
             <div class="listings-container compact-list-layout margin-top-35">
+                @if (Session::has('bookmark'))
+                <div class="notification success closeable">
+                    <p> {{Session::get('bookmark')}}</p>
+                    <a class="close" href="#"></a>
+                </div>
+                @endif
 
                 @forelse ($jobPagination as $item)
                 <!-- Job Listing -->
@@ -98,7 +104,7 @@ Job List
                             <h3 class="job-listing-title">{{$item['job_title']}}</h3>
 
                             <!-- Job Listing Footer -->
-                            {{-- <div class="job-listing-footer">
+                            <div class="job-listing-footer">
                                 <ul>
                                     <li><i class="icon-material-outline-business"></i> Hexagon <div
                                             class="verified-badge" title="Verified Employer" data-tippy-placement="top">
@@ -110,12 +116,14 @@ Job List
                                 <div class="task-tags">
                                     <span>Matching: 75%</span>
                                 </div>
-                            </div> --}}
+                            </div>
                         </div>
 
                         <!-- Bookmark -->
                         <span class="cart-icon"></span>
-                        <span class="bookmark-icon"></span>
+                        {{-- @dd(bookmarkStatus($item['id'])) --}}
+                        <span class="bookmark-icon {{ bookmarkStatus($item['id'])?'bookmarked':'' }}"
+                            onclick="bookMark('{{ url('bookmark-add-remove',[$item['id']]) }}','{{ bookmarkStatus($item['id'])?'remove':'add' }}')"></span>
 
                     </div>
                 </a>
@@ -347,6 +355,13 @@ Job List
 
     function redirect(url) {
         var url = `${url}`;
+        window.location.href = url;
+    }
+
+
+    function bookMark(url, type) {
+        // return 0;
+        var url = `${url}?t=${type}`;
         window.location.href = url;
     }
 
