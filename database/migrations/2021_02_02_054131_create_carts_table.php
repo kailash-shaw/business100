@@ -17,6 +17,8 @@ class CreateCartsTable extends Migration
             $table->id();
             $table->integer('user_id')->unsigned();
             $table->integer('job_id')->unsigned();
+            $table->integer('order_id')->unsigned()->nullable();
+            $table->decimal('apply_price', 10, 2)->nullable()->default(00.00);
             $table->timestamps();
         });
     }

@@ -120,8 +120,14 @@ Job List
                         </div>
 
                         <!-- Bookmark -->
-                        <span class="cart-icon"></span>
-                        {{-- @dd(bookmarkStatus($item['id'])) --}}
+
+                        @if (!addToCartStatus($item['id']))
+                        <span onclick="return addToCart(event,'{{ url('add-to-cart',[$item['id']]) }}','add')"
+                            class="cart-icon"></span>
+                        @endif
+
+
+
                         <span class="bookmark-icon {{ bookmarkStatus($item['id'])?'bookmarked':'' }}"
                             onclick="bookMark('{{ url('bookmark-add-remove',[$item['id']]) }}','{{ bookmarkStatus($item['id'])?'remove':'add' }}')"></span>
 
@@ -361,6 +367,14 @@ Job List
 
     function bookMark(url, type) {
         // return 0;
+        var url = `${url}?t=${type}`;
+        window.location.href = url;
+    }
+
+    function addToCart(e, url, type) {
+        e = e || window.event;
+        e.preventDefault();
+
         var url = `${url}?t=${type}`;
         window.location.href = url;
     }

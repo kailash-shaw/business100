@@ -4,6 +4,22 @@
      @if (Auth::check())
 
      <!--  User Notifications -->
+     @if (countCartJob())
+     <div class="header-widget">
+
+         <!-- Add to cart section -->
+         <div class="add_to_cart_icon">
+
+             <!-- Trigger -->
+             <div class="header-notifications-trigger">
+                 <a href="{{url('cart-list')}}">
+                     <i class="icon-feather-bell"></i>
+                     <span>{{ countCartJob() }}</span></a>
+             </div>
+
+         </div>
+     </div>
+     @endif
      <div class="header-widget hide-on-mobile">
 
          <!-- Notifications -->

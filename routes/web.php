@@ -17,17 +17,29 @@ Route::get('blog-detail/{id}', 'HomeController@blogDetail')->name('blogDetail');
 
 
 
-Route::get('jobs', 'HomeController@jobList');
+Route::get('jobs', 'HomeController@jobList')->name('jobList');
 Route::get('job-detail/{id}', 'HomeController@jobDetail');
 
-Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
+
 
 
 Route::group(['middleware' => ['role:seeker|role:employer']], function () {
+
     Route::post('apply-job/{id}', 'HomeController@applyJob')->name('applyJob');
 
+    Route::get('remove-my-job/{id}', 'HomeController@removeMyJob');
+
     Route::get('bookmark-add-remove/{id}', 'BookmarkController@show');
-    //  Route::get('bookmark-remove/{id}', 'BookmarkController@destroy');
+
+    Route::get('add-to-cart/{id}', 'CartController@show');
+    Route::get('cart-list', 'CartController@index');
+
+
+
+    Route::get('payment-confirmation', 'PaymentController@create')->name('paymentConfirmation');
+
+    Route::get('payment-order', 'PaymentController@store');
+
 
     Route::post('blog-comment-post/{blog_id}', 'HomeController@blogCommentPost')->name('blogCommentPost');
 });

@@ -1,6 +1,6 @@
 <?php
 
-use App\Bookmark;
+
 
 function encryptor($action, $string)
 {
@@ -173,12 +173,36 @@ if (!function_exists('bookmarkStatus')) {
     function bookmarkStatus($job_id)
     {
         $user_id = \Illuminate\Support\Facades\Auth::user()->id;
-        $bookmark = Bookmark::where([
+        $bookmark = \App\Bookmark::where([
             'user_id' => $user_id,
             'job_id' => $job_id,
         ])->get();
 
         return (count($bookmark) > 0) ? true : false;
+    }
+}
+
+if (!function_exists('addToCartStatus')) {
+    function addToCartStatus($job_id)
+    {
+        $user_id = \Illuminate\Support\Facades\Auth::user()->id;
+        $cartStatus = \App\Cart::where([
+            'user_id' => $user_id,
+            'job_id' => $job_id,
+        ])->whereNull('order_id')->get();
+
+        return (count($cartStatus) > 0) ? true : false;
+    }
+}
+if (!function_exists('countCartJob')) {
+    function countCartJob()
+    {
+        $user_id = \Illuminate\Support\Facades\Auth::user()->id;
+        $cartCount = \App\Cart::where([
+            'user_id' => $user_id
+        ])->whereNull('order_id')->count();
+
+        return  $cartCount;
     }
 }
 
