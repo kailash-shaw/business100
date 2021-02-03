@@ -11,3 +11,6 @@
 <script src="{{url('frontend_assets')}}/js/magnific-popup.min.js"></script>
 <script src="{{url('frontend_assets')}}/js/slick.min.js"></script>
 <script src="{{url('frontend_assets')}}/js/custom.js"></script>
+
+
+<script src="{{url('frontend_assets')}}/js//sweet-alert/sweetalert2@9.js"></script>

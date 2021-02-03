@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Cart;
+use App\JobUserRel;
 use App\Order;
 use App\Payment;
 use Illuminate\Http\Request;
@@ -70,6 +71,11 @@ class PaymentController extends Controller
         ]);
 
         Cart::where('user_id', $user_id)->update(['order_id' => $order->id]);
+
+        $cart_list = Cart::where(['user_id' => $user_id, 'order_id' => $order->id])->get();
+        foreach ($cart_list as $key => $cart) {
+            JobUserRel::create(['user_id' => $cart->user_id, 'job_id' => $cart->job_id]);
+        }
 
         Payment::create([
             'user_id' => $user_id,

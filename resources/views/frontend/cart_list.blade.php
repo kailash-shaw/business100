@@ -106,7 +106,8 @@ Job List
                         class="cart-icon"></span> --}}
 
 
-                        <span onclick="return addToCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
+                        <span {{-- onclick="return addToCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
+                            --}} onclick="return removeCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
                             class="button red ripple-effect ico" title="Remove from cart" data-tippy-placement="left"><i
                                 class="icon-feather-trash-2"></i></span>
 
@@ -272,6 +273,83 @@ Job List
         var url = `${url}?t=${type}`;
         window.location.href = url;
     }
+
+
+    function removeCart(e, url, type) {
+        e = e || window.event;
+        e.preventDefault();
+
+        var url = `${url}?t=${type}`;
+
+
+
+        // const delete_url = $(id).data('href');
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-primary m-r-5',
+                cancelButton: 'btn btn-info'
+            },
+            buttonsStyling: true
+        });
+
+        swalWithBootstrapButtons.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            type: 'warning',
+            showCancelButton: true,
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            confirmButtonText: '<i class="fa fa-lg fa-trash"></i> Yes, delete it!',
+            cancelButtonText: '<i class="fa fa-lg  fa-arrow-alt-circle-left"></i> No, cancel!',
+            reverseButtons: true,
+            background: '#fff ',
+            backdrop: `rgb(240 242 255 / 70%)`,
+            confirmButtonColor: '#2a41e8',
+            cancelButtonColor: '#17a2b8',
+        }).then((result) => {
+            if (result.value) {
+                // const csrf_token = $('meta[name="csrf-token"]').attr('content');
+                // $.ajax({
+                //     type: 'DELETE',
+                //     url: delete_url,
+                //     cache: false,
+                //     headers: {
+                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                //     },
+                //     success: (data) => {
+                //         console.log(data);
+                //         if (data.status == 1) {
+                //             swalWithBootstrapButtons.fire(
+                //                 'Deleted!',
+                //                 `You've successfully deleted the activity.`,
+                //                 'success'
+                //             )
+                //             refreshDataTable()
+                //         } else {
+                //             swalWithBootstrapButtons.fire(
+                //                 data.title,
+                //                 data.message,
+                //                 data.type
+                //             )
+                //         }
+                //     }
+                // })
+                window.location.href = url;
+
+            } else if (
+                /* Read more about handling dismissals below */
+                result.dismiss === Swal.DismissReason.cancel
+            ) {
+                // swalWithBootstrapButtons.fire(
+                // 'Cancelled',
+                // 'Your imaginary file is safe :)',
+                // 'error'
+                // )
+            }
+        })
+
+
+    };
 
 </script>
 @endpush

@@ -13,7 +13,7 @@
              <!-- Trigger -->
              <div class="header-notifications-trigger">
                  <a href="{{url('cart-list')}}">
-                     <i class="icon-feather-bell"></i>
+                     <i class="icon-feather-shopping-cart"></i>
                      <span>{{ countCartJob() }}</span></a>
              </div>
 

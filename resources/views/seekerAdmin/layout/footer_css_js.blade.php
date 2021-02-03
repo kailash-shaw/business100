@@ -13,6 +13,12 @@
 <script src="{{url('frontend_assets')}}/js/custom.js"></script>
 <!-- Chart.js // documentation: http://www.chartjs.org/docs/latest/ -->
 <script src="{{url('frontend_assets')}}/js/chart.min.js"></script>
+
+
+<script src="{{url('frontend_assets')}}/js//sweet-alert/sweetalert2@9.js"></script>
+
+
+
 <script>
     // Snackbar for user status switcher
     $('#snackbar-user-status label').click(function () {
