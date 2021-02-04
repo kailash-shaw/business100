@@ -19,7 +19,7 @@ class LoginController extends Controller
     {
         if ($request->isMethod('post')) {
             $this->registerValidation($request);
-            $user_data = $request->except('_token', 'rpassword', 'user_type');
+            $user_data = $request->except('_token', 'cpassword', 'user_type');
             $user_type = $request->input('user_type');
 
             $user_data['password'] = bcrypt($user_data['password']);

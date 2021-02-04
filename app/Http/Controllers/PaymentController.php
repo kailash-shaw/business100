@@ -70,7 +70,7 @@ class PaymentController extends Controller
 
         ]);
 
-        Cart::where('user_id', $user_id)->update(['order_id' => $order->id]);
+        Cart::where('user_id', $user_id)->whereNull('order_id')->update(['order_id' => $order->id]);
 
         $cart_list = Cart::where(['user_id' => $user_id, 'order_id' => $order->id])->get();
         foreach ($cart_list as $key => $cart) {
