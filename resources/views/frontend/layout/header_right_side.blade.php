@@ -4,8 +4,8 @@
      @if (Auth::check())
 
      <!--  User Notifications -->
-     @if (countCartJob())
-     <div class="header-widget">
+     {{-- @if (countCartJob()) --}}
+     <div id="cart_count_div" class="header-widget" style="display: {{ countCartJob()>0?'':'none' }};">
 
          <!-- Add to cart section -->
          <div class="add_to_cart_icon">
@@ -14,12 +14,12 @@
              <div class="header-notifications-trigger">
                  <a href="{{url('cart-list')}}">
                      <i class="icon-feather-shopping-cart"></i>
-                     <span>{{ countCartJob() }}</span></a>
+                     <span id="cart_count">{{ countCartJob() }}</span></a>
              </div>
 
          </div>
      </div>
-     @endif
+     {{-- @endif --}}
      <div class="header-widget hide-on-mobile">
 
          <!-- Notifications -->

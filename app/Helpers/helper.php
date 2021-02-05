@@ -274,3 +274,32 @@ function getYear()
     }
     return $year;
 }
+
+
+
+if (!function_exists('cartSum')) {
+    function cartSum($user_id)
+    {
+        $cartSum = \DB::table('jobs')
+            ->join('carts', 'carts.job_id', '=', 'jobs.id')
+
+            ->where('carts.user_id', $user_id)
+            ->whereNull('carts.order_id')
+            ->sum('carts.apply_price');
+        $vat = 20;
+        $vat_percentage_value = 0;
+        $total = 0;
+
+        if ($cartSum > 0) {
+            $vat_percentage_value = ($cartSum * $vat) / 100;
+            $total = $cartSum + $vat_percentage_value;
+        }
+
+        return [
+            'cartSum' => $cartSum,
+            'vat' => $vat,
+            'vat_percentage_value' => $vat_percentage_value,
+            'total' => $total,
+        ];
+    }
+}

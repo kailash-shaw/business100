@@ -122,8 +122,9 @@ Job List
                         <!-- Bookmark -->
 
                         @if (!addToCartStatus($item['id']))
-                        <span onclick="return addToCart(event,'{{ url('add-to-cart',[$item['id']]) }}','add')"
-                            class="cart-icon"></span>
+                        <span
+                            onclick="return addToCart(event,'{{ url('add-to-cart',[$item['id']]) }}','add','{{ $item['id'] }}')"
+                            class="cart-icon" id="cart{{ $item['id'] }}"></span>
                         @endif
 
 
@@ -371,12 +372,38 @@ Job List
         window.location.href = url;
     }
 
-    function addToCart(e, url, type) {
+    function addToCart(e, url, type, id) {
         e = e || window.event;
         e.preventDefault();
 
         var url = `${url}?t=${type}`;
-        window.location.href = url;
+        console.log(url, type, id);
+
+        if (url) {
+            const csrf_token = $('meta[name="csrf-token"]').attr('content');
+            $.ajax({
+                type: 'get',
+                url: url,
+                cache: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: (data) => {
+                    console.log(data);
+                    if (data.status == 1) {
+                        $('#cart' + id).hide();
+                        if (data.cartCount > 0) {
+                            $('#cart_count').text(data.cartCount);
+                            $('#cart_count_div').css("display", "block");
+                        } else {
+                            $('#cart_count_div').css("display", "none");
+                        }
+                    }
+                }
+            })
+        }
+        return 0;
+
     }
 
 </script>

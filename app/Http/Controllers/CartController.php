@@ -27,26 +27,15 @@ class CartController extends Controller
             ->whereNull('carts.order_id')
             ->select('jobs.*', 'carts.id as cart_id', 'carts.created_at as applied_dated', 'employment_types.name as employment_type_name', 'contract_types.name as contract_type_name')->get();
 
-        $cartSum = DB::table('jobs')
-            ->join('carts', 'carts.job_id', '=', 'jobs.id')
 
-            ->where('carts.user_id', $user_id)
-            ->whereNull('carts.order_id')
-            ->sum('carts.apply_price');
-        $vat = 20;
-        $vat_percentage_value = 0;
-        $total = 0;
 
-        if ($cartSum > 0) {
-            $vat_percentage_value = ($cartSum * $vat) / 100;
-            $total = $cartSum + $vat_percentage_value;
-        }
+        $cartCal = cartSum($user_id);
 
         // dd($cartSum, $vat, $vat_percentage_value, $total);
 
 
         if (count($cartList) > 0) {
-            return view('frontend.cart_list', compact('cartList', 'cartSum', 'vat', 'vat_percentage_value', 'total'));
+            return view('frontend.cart_list', compact('cartList', 'cartCal'));
         } else {
             return redirect()->route('jobList');
         }
@@ -81,6 +70,8 @@ class CartController extends Controller
      */
     public function show(Request $request, $job_id)
     {
+
+        // dd($request->all(), $job_id);
         $user_id = Auth::user()->id;
 
         $job = Job::findOrFail($job_id);
@@ -103,13 +94,35 @@ class CartController extends Controller
                 'job_id' => $job_id,
             ])->delete();
         }
+        $msg = '';
 
-        if ($type == 'add') {
+        /* if ($type == 'add') {
             $request->session()->flash('bookmark', 'You have added job successfully to your cart.');
         } else {
             $request->session()->flash('bookmark', 'You have removed job successfully from your cart.');
+        }*/
+        if ($type == 'add') {
+            $msg = 'You have added job successfully to your cart.';
+        } else {
+            $msg = 'You have removed job successfully from your cart.';
         }
-        return back();
+
+        $cartCount = countCartJob();
+
+        $msgData = [
+            'status' => 1,
+            'msg' => $msg,
+            'cartCount' => $cartCount
+        ];
+
+        if ($type == 'remove') {
+            $msgData['redirectUrl'] = $cartCount > 0 ? '' : url('jobs');
+            $msgData['cartCal'] = cartSum($user_id);
+        }
+
+        return response()->json($msgData);
+
+        // return back();
     }
 
     /**

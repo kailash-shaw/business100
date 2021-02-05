@@ -68,7 +68,7 @@ Job List
 
                 @forelse ($cartList as $item)
                 <!-- Job Listing -->
-                <a href="{{url('job-detail',$item->id)}}" class="job-listing">
+                <a href="{{url('job-detail',$item->id)}}" class="job-listing" id="cart{{ $item->id }}">
 
                     <!-- Job Listing Details -->
                     <div class="job-listing-details">
@@ -102,12 +102,9 @@ Job List
                         <!-- Bookmark -->
 
                         @if (addToCartStatus($item->id))
-                        {{-- <span onclick="return addToCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
-                        class="cart-icon"></span> --}}
 
-
-                        <span {{-- onclick="return addToCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
-                            --}} onclick="return removeCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove')"
+                        <span
+                            onclick="return removeCart(event,'{{ url('add-to-cart',[$item->id]) }}','remove','{{ $item->id }}')"
                             class="button red ripple-effect ico" title="Remove from cart" data-tippy-placement="left"><i
                                 class="icon-feather-trash-2"></i></span>
 
@@ -209,9 +206,10 @@ Job List
                 </div>
                 <div class="boxed-widget-inner">
                     <ul>
-                        <li>Standard Plan <span>${{ $cartSum }}</span></li>
-                        <li>VAT ({{ $vat }}%) <span>${{ $vat_percentage_value }}</span></li>
-                        <li class="total-costs">Final Price <span>${{ $total }}</span></li>
+                        <li>Standard Plan <span id="cartSum">${{ $cartCal['cartSum'] }}</span></li>
+                        <li>VAT (<b id="vat">{{ $cartCal['vat'] }}</b>%)
+                            <span id="vat_percentage_value">${{ $cartCal['vat_percentage_value'] }}</span></li>
+                        <li class="total-costs">Final Price <span id="total">${{ $cartCal['total'] }}</span></li>
                     </ul>
                 </div>
             </div>
@@ -275,12 +273,14 @@ Job List
     }
 
 
-    function removeCart(e, url, type) {
+    function removeCart(e, url, type, id) {
         e = e || window.event;
         e.preventDefault();
 
         var url = `${url}?t=${type}`;
 
+
+        // alert(id)
 
 
         // const delete_url = $(id).data('href');
@@ -308,33 +308,49 @@ Job List
             cancelButtonColor: '#17a2b8',
         }).then((result) => {
             if (result.value) {
-                // const csrf_token = $('meta[name="csrf-token"]').attr('content');
-                // $.ajax({
-                //     type: 'DELETE',
-                //     url: delete_url,
-                //     cache: false,
-                //     headers: {
-                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                //     },
-                //     success: (data) => {
-                //         console.log(data);
-                //         if (data.status == 1) {
-                //             swalWithBootstrapButtons.fire(
-                //                 'Deleted!',
-                //                 `You've successfully deleted the activity.`,
-                //                 'success'
-                //             )
-                //             refreshDataTable()
-                //         } else {
-                //             swalWithBootstrapButtons.fire(
-                //                 data.title,
-                //                 data.message,
-                //                 data.type
-                //             )
-                //         }
-                //     }
-                // })
-                window.location.href = url;
+                const csrf_token = $('meta[name="csrf-token"]').attr('content');
+                $.ajax({
+                    type: 'get',
+                    url: url,
+                    cache: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: (data) => {
+                        console.log(data.cartCal);
+                        if (data.status == 1) {
+                            $('#cart' + id).hide();
+                            if (data.cartCount > 0) {
+                                $('#cart_count').text(data.cartCount);
+                                $('#vat').text(data.cartCal.vat);
+                                $('#cartSum').text(data.cartCal.cartSum);
+                                $('#vat_percentage_value').text(data.cartCal.vat_percentage_value);
+                                $('#total').text(data.cartCal.total);
+                                $('#cart_count_div').css("display", "block");
+
+
+
+
+                            } else {
+                                $('#cart_count_div').css("display", "none");
+
+                                Swal.fire({
+                                    title: 'Your cart is empty.',
+                                    showDenyButton: false,
+                                    showCancelButton: false,
+                                    confirmButtonText: `OK`,
+                                    denyButtonText: `Don't save`,
+                                    allowOutsideClick: false,
+                                    backdrop: `rgb(240 242 255 / 70%)`,
+                                }).then((result1) => {
+                                    if (result1.value) {
+                                        window.location.href = data.redirectUrl;
+                                    }
+                                })
+                            }
+                        }
+                    }
+                })
 
             } else if (
                 /* Read more about handling dismissals below */
