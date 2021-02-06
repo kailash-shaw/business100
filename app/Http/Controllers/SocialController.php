@@ -12,20 +12,18 @@ class SocialController extends Controller
 {
     public function redirect(Request $request, $provider)
     {
+        /* $user_type = $request->has('user_type') ? $request->input('user_type') : 'employer';
 
-
-        $user_type = $request->has('user_type') ? $request->input('user_type') : 'employer';
-
-        $request->session()->put('user_type', $user_type);
+        $request->session()->put('user_type', $user_type);*/
         return Socialite::driver($provider)->redirect();
     }
 
     public function Callback(Request $request, $provider)
     {
         $userSocial     =   Socialite::driver($provider)->stateless()->user();
-        $user_type = $request->session()->get('user_type');
+        // $user_type = $request->session()->get('user_type');
 
-        $users           =   User::where(['email' => $userSocial->getEmail()])->first();
+        $users           =   User::where(['email' => $userSocial->getEmail(), 'status' => 1])->first();
 
         switch ($provider) {
             case 'facebook':
@@ -49,9 +47,14 @@ class SocialController extends Controller
         if ($users) {
             $users           =   User::where(['email' => $userSocial->getEmail()])->update(['last_signedin_date' => $last_signedin_date]);
             Auth::login($users);
+            if (Auth::user()->hasRole('seeker')) {
+                return redirect()->route('seeker.dashboard');
+            } else if (Auth::user()->hasRole('employer')) {
+                return redirect()->route('employer.dashboard');
+            }
         } else {
-            //create new user
-            $user = User::create([
+
+            $userData = [
                 'first_name'         => $first_name,
                 'last_name'          => $last_name,
                 'email'              => $userSocial->getEmail(),
@@ -60,7 +63,25 @@ class SocialController extends Controller
                 'provider'           => $provider,
                 'status'             => 1,
                 'last_signedin_date' => $last_signedin_date
-            ]);
+            ];
+            //create new user
+
+            $request->session()->put('roleAssign', $userData);
+            return redirect()->route('register');
+        }
+    }
+
+    public function socialRoleAssign(Request $request)
+    {
+
+        $request->validate([
+            'user_type' => 'required'
+        ]);
+
+        if ($request->session()->has('roleAssign')) {
+            $userData = $request->session()->get('roleAssign');
+            //create new user
+            $user = User::create($userData);
             // Auth::login($user);
             Auth::loginUsingId($user->id);
 
@@ -72,13 +93,15 @@ class SocialController extends Controller
             }
 
             //remove user type from session
-            $request->session()->forget('user_type');
-            // dd($user, $user->id, Auth::user()->hasRole('freelancer'), Auth::user()->hasRole('employer'));
+            $request->session()->forget('roleAssign');
+
             if (Auth::user()->hasRole('seeker')) {
                 return redirect()->route('seeker.dashboard');
             } else if (Auth::user()->hasRole('employer')) {
                 return redirect()->route('employer.dashboard');
             }
+        } else {
+            return redirect()->route('register');
         }
     }
 }

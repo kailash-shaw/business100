@@ -7,8 +7,12 @@ Route::group(['middleware' => ['guest']], function () {
     Route::match(['get', 'post'], 'register', 'LoginController@register')->name('register');
 });
 
+
+
 Route::get('login/{provider}', 'SocialController@redirect');
 Route::get('login/{provider}/callback', 'SocialController@Callback');
+
+Route::post('social-role-assignr', 'SocialController@socialRoleAssign')->name('socialRoleAssign');
 
 Route::get('logout', 'LoginController@logout')->name('logout');
 

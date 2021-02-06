@@ -179,6 +179,71 @@ Register
 </div>
 
 
+
+
+@if (Session::has('roleAssign'))
+<!-- Apply for a job popup
+================================================== -->
+<a href="#small-dialog" id="small_dialog" class="popup-with-zoom-anim">
+</a>
+
+<div id="small-dialog" class="zoom-anim-dialog mfp-hide dialog-with-tabs">
+
+    <!--Tabs -->
+    <div class="sign-in-form">
+
+        <ul class="popup-tabs-nav">
+            <li><a href="#tab">User Role</a></li>
+        </ul>
+
+        <div class="popup-tabs-container">
+
+            <!-- Tab -->
+            <div class="popup-tab-content" id="tab">
+
+                <!-- Welcome Text -->
+                <div class="welcome-text">
+                    <h3>Choose Your Role</h3>
+                </div>
+
+                <!-- Form -->
+
+                <form action="{{ route('socialRoleAssign') }}" method="post" id="apply-now-form"
+                    enctype='multipart/form-data'>
+                    @csrf
+                    <div class="col-xl-4 col-md-4">
+
+                        <div class="radio">
+                            <input id="radio-1" name="user_type" type="radio" value="seeker" checked>
+                            <label for="radio-1"><span class="radio-label"></span> Freelancer</label>
+                        </div>
+
+
+
+                        <div class="radio">
+                            <input id="radio-2" name="user_type" type="radio" value="employeer">
+                            <label for="radio-2"><span class="radio-label"></span> Employer</label>
+                        </div>
+                    </div>
+                    @error('user_type')
+                    <div class="error_message">{{ $message }}</div>
+                    @enderror
+
+                </form>
+
+                <!-- Button -->
+                <button class="button margin-top-35 full-width button-sliding-icon ripple-effect" type="submit"
+                    form="apply-now-form">Submit <i class="icon-material-outline-arrow-right-alt"></i></button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Apply for a job popup / End -->
+
+@endif
+
 <!-- Spacer -->
 <div class="margin-top-70"></div>
 <!-- Spacer / End-->
@@ -218,5 +283,17 @@ Register
     }
 
 </script>
+
+
+@if (Session::has('roleAssign'))
+<script>
+    $("document").ready(function () {
+        $("#small_dialog").click();
+    });
+
+</script>
+@endif
+
+
 
 @endpush
