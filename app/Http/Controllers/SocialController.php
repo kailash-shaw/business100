@@ -73,7 +73,7 @@ class SocialController extends Controller
 
     public function socialRoleAssign(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
 
         $request->validate([
             'user_type' => 'required'
