@@ -64,12 +64,11 @@
                                   Profile Settings
                               </a>
                           </li>
-                          <li class="{{ mainMenuActive('seeker/account-setting') }}">
-                              <a href="{{ route('seeker.accountSetting') }}"><i
-                                      class="icon-material-outline-settings"></i>
-                                  Acount Settings
-                              </a>
-                          </li>
+                          {{-- <li class="{{ mainMenuActive('seeker/account-setting') }}">
+                          <a href="{{ route('seeker.accountSetting') }}"><i class="icon-material-outline-settings"></i>
+                              Account Settings
+                          </a>
+                          </li> --}}
                           <li><a href="{{ route('logout') }}"><i class="icon-material-outline-power-settings-new"></i>
                                   Logout</a></li>
                       </ul>

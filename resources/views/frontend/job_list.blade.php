@@ -120,17 +120,27 @@ Job List
                         </div>
 
                         <!-- Bookmark -->
-
+                        @if ( Auth::check())
                         @if (!addToCartStatus($item['id']))
                         <span
                             onclick="return addToCart(event,'{{ url('add-to-cart',[$item['id']]) }}','add','{{ $item['id'] }}')"
                             class="cart-icon" id="cart{{ $item['id'] }}"></span>
                         @endif
-
-
-
                         <span class="bookmark-icon {{ bookmarkStatus($item['id'])?'bookmarked':'' }}"
                             onclick="bookMark('{{ url('bookmark-add-remove',[$item['id']]) }}','{{ bookmarkStatus($item['id'])?'remove':'add' }}')"></span>
+
+                        @else
+                        <span onclick="return redirectToLogin(event,'{{ url('login') }}')" class="cart-icon"
+                            id="cart{{ $item['id'] }}"></span>
+
+                        <span class="bookmark-icon" onclick="return redirectToLogin(event,'{{ url('login') }}')"></span>
+
+                        @endif
+
+
+
+
+
 
                     </div>
                 </a>
@@ -369,6 +379,13 @@ Job List
     function bookMark(url, type) {
         // return 0;
         var url = `${url}?t=${type}`;
+        window.location.href = url;
+    }
+
+    function redirectToLogin(e, url) {
+        e = e || window.event;
+        e.preventDefault();
+
         window.location.href = url;
     }
 
