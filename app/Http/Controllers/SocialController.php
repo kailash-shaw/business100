@@ -73,6 +73,7 @@ class SocialController extends Controller
 
     public function socialRoleAssign(Request $request)
     {
+        dd($request->all());
 
         $request->validate([
             'user_type' => 'required'
@@ -81,7 +82,7 @@ class SocialController extends Controller
         if ($request->session()->has('roleAssign')) {
             $userData = $request->session()->get('roleAssign');
 
-            $user_type=$request->input('user_type');
+            $user_type = $request->input('user_type');
 
             //create new user
             $user = User::create($userData);

@@ -34,6 +34,8 @@ class LoginController extends Controller
             $request->session()->flash('alert-success', 'Your registration is successfully. You can login now.');
             return redirect()->route('login');
         }
+
+        // $request->session()->put('roleAssign', 1);
         return view('frontend.register');
     }
 

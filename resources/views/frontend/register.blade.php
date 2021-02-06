@@ -228,12 +228,12 @@ Register
                     @error('user_type')
                     <div class="error_message">{{ $message }}</div>
                     @enderror
-
+                    <!-- Button -->
+                    <button class="button margin-top-35 full-width button-sliding-icon ripple-effect" type="submit"
+                        form="apply-now-form">Submit <i class="icon-material-outline-arrow-right-alt"></i></button>
                 </form>
 
-                <!-- Button -->
-                <button class="button margin-top-35 full-width button-sliding-icon ripple-effect" type="submit"
-                    form="apply-now-form">Submit <i class="icon-material-outline-arrow-right-alt"></i></button>
+
 
             </div>
 
